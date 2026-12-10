@@ -28,7 +28,7 @@ export function CallToAction() {
           to="/contact"
           className="inline-flex h-12 shrink-0 items-center justify-center rounded-md bg-copper px-6 font-medium text-copper-foreground transition-opacity hover:opacity-90"
         >
-          Demander un échange
+          Nous contacter
         </Link>
       </div>
     </section>

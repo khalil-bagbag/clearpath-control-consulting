@@ -106,7 +106,7 @@ function Index() {
                 to="/contact"
                 className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
               >
-                Demander un échange <ArrowRight className="size-4" />
+                Nous contacter <ArrowRight className="size-4" />
               </Link>
               <Link
                 to="/services"

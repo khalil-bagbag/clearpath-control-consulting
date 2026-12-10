@@ -33,5 +33,5 @@ use the editor.
 
 - Shared copy (site name, nav, services, method steps) lives in `src/lib/site.ts`; pages import it. Why: one place to rename or reword.
 - Header and footer wrap `<Outlet />` in `src/routes/__root.tsx`; each page is its own route file with its own `head()`. Why: crawlable pages and share cards.
-- Contact form: validated by `src/lib/contact-schema.ts` on both sides and stored by the `submitContact` server function into `contact_submissions` with the admin client; the table has no anon/authenticated access. Why: visitors must never read submissions.
+- The site is a showcase with no form and no stored data; `/contact` only shows contact details, and the `contact_submissions` table is deprecated and unused. Why: the owner chose a brochure site.
 - Colors and fonts are tokens in `src/styles.css` (`copper`, `ink`, `paper-deep`, `font-display`); no hard-coded colors in components. Why: one visual system.

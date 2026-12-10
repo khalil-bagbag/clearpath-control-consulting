@@ -1,4 +1,5 @@
 export const SITE_NAME = "Elva";
+export const CONTACT_EMAIL = "benkhalifamar@gmail.com";
 
 export const NAV_ITEMS = [
   { to: "/", label: "Accueil" },
