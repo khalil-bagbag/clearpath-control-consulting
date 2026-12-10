@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Méridien Conseil — Contrôle de gestion" },
+      { title: "Elva — Contrôle de gestion" },
       { name: "description", content: "Cabinet de conseil en contrôle de gestion : pilotage de la performance, budgets, tableaux de bord et direction financière à temps partagé." },
-      { name: "author", content: "Méridien Conseil" },
-      { property: "og:title", content: "Méridien Conseil — Contrôle de gestion" },
+      { name: "author", content: "Elva" },
+      { property: "og:title", content: "Elva — Contrôle de gestion" },
       { property: "og:description", content: "Cabinet de conseil en contrôle de gestion : pilotage de la performance, budgets, tableaux de bord et direction financière à temps partagé." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

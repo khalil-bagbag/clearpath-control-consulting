@@ -1,4 +1,4 @@
-export const SITE_NAME = "Méridien Conseil";
+export const SITE_NAME = "Elva";
 
 export const NAV_ITEMS = [
   { to: "/", label: "Accueil" },

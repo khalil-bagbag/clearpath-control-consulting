@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { CallToAction, PageIntro } from "@/components/page-intro";
 
-const TITLE = "À propos — Méridien Conseil";
+const TITLE = "À propos — Elva";
 const DESCRIPTION =
   "Un cabinet de conseil en contrôle de gestion qui travaille aux côtés des dirigeants : notre approche et nos engagements.";
 

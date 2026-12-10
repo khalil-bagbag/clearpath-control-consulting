@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { CONTACT_SUBJECTS, contactSchema } from "@/lib/contact-schema";
 import { submitContact } from "@/lib/contact.functions";
 
-const TITLE = "Contact — Méridien Conseil";
+const TITLE = "Contact — Elva";
 const DESCRIPTION =
   "Décrivez-nous votre besoin en contrôle de gestion : pilotage, budget, coûts ou accompagnement à temps partagé.";
 

@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { CallToAction, PageIntro } from "@/components/page-intro";
 import { SERVICES } from "@/lib/site";
 
-const TITLE = "Services de contrôle de gestion — Méridien Conseil";
+const TITLE = "Services de contrôle de gestion — Elva";
 const DESCRIPTION =
   "Pilotage de la performance, budget et prévisions, coûts et marges, contrôle de gestion à temps partagé : le détail de nos interventions.";
 

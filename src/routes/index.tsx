@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { CallToAction } from "@/components/page-intro";
 import { SERVICES, STEPS } from "@/lib/site";
 
-const TITLE = "Méridien Conseil — Conseil en contrôle de gestion pour PME et ETI";
+const TITLE = "Elva — Conseil en contrôle de gestion pour PME et ETI";
 const DESCRIPTION =
   "Tableaux de bord, budgets, coûts de revient et contrôle de gestion à temps partagé : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.";
 
