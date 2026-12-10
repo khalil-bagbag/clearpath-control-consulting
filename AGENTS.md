@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shared copy (site name, nav, services, method steps) lives in `src/lib/site.ts`; pages import it. Why: one place to rename or reword.
+- Header and footer wrap `<Outlet />` in `src/routes/__root.tsx`; each page is its own route file with its own `head()`. Why: crawlable pages and share cards.
+- Contact form: validated by `src/lib/contact-schema.ts` on both sides and stored by the `submitContact` server function into `contact_submissions` with the admin client; the table has no anon/authenticated access. Why: visitors must never read submissions.
+- Colors and fonts are tokens in `src/styles.css` (`copper`, `ink`, `paper-deep`, `font-display`); no hard-coded colors in components. Why: one visual system.
