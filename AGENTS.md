@@ -33,5 +33,7 @@ use the editor.
 
 - Shared copy (site name, nav, services, method steps) lives in `src/lib/site.ts`; pages import it. Why: one place to rename or reword.
 - Header and footer wrap `<Outlet />` in `src/routes/__root.tsx`; each page is its own route file with its own `head()`. Why: crawlable pages and share cards.
-- The site is a showcase with no form and no stored data; `/contact` only shows contact details, and the `contact_submissions` table is deprecated and unused. Why: the owner chose a brochure site.
+- The site is a showcase with no contact form and no stored data; `/contact` only shows contact details, and the `contact_submissions` table is deprecated and unused. Why: the owner chose a brochure site.
 - Colors and fonts are tokens in `src/styles.css` (`copper`, `ink`, `paper-deep`, `font-display`); no hard-coded colors in components. Why: one visual system.
+- `/diagnostic` calls `getDiagnostic` (`src/lib/diagnostic.functions.ts`), which calls the AI Gateway SDK in `src/lib/diagnostic.server.ts`; `parseDiagnostic` keeps only codes present in `SERVICES`. Nothing is stored. Why: recommendations must stay within the real offer.
+- AI Gateway model types live in `src/generated/ai-gateway`; regenerate with `bunx ai-gateway generate --model <slug>` after changing a model, never edit by hand.

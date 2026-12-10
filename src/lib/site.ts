@@ -9,6 +9,7 @@ export const CONTACT_PHONES = [
 export const NAV_ITEMS = [
   { to: "/", label: "Accueil" },
   { to: "/services", label: "Services" },
+  { to: "/diagnostic", label: "Diagnostic" },
   { to: "/a-propos", label: "À propos" },
   { to: "/contact", label: "Contact" },
 ] as const;

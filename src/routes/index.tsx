@@ -150,6 +150,23 @@ function Index() {
         </ul>
       </section>
 
+      <section className="border-t border-border bg-ink text-ink-foreground">
+        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between md:py-16">
+          <div>
+            <p className="eyebrow">Diagnostic en ligne</p>
+            <h2 className="mt-4 max-w-xl text-3xl leading-tight">
+              Décrivez vos enjeux, découvrez les prestations qui vous correspondent.
+            </h2>
+          </div>
+          <Link
+            to="/diagnostic"
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md bg-copper px-6 font-medium text-copper-foreground transition-opacity hover:opacity-90"
+          >
+            Faire le diagnostic <ArrowRight className="size-4" />
+          </Link>
+        </div>
+      </section>
+
       <section className="border-y border-border bg-paper-deep">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
           <p className="eyebrow">Notre méthode</p>
