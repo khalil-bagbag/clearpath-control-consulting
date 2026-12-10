@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 
-import { CONTACT_EMAIL, NAV_ITEMS, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONES, NAV_ITEMS, SITE_NAME } from "@/lib/site";
 import { LogoMark } from "./logo";
 
 export function SiteFooter() {
@@ -35,7 +35,13 @@ export function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-3 text-sm text-ink-foreground/80">
             <li>[Adresse du cabinet]</li>
-            <li>[Téléphone]</li>
+            {CONTACT_PHONES.map((phone) => (
+              <li key={phone.href}>
+                <a href={phone.href} className="font-mono hover:text-copper">
+                  {phone.label}
+                </a>
+              </li>
+            ))}
             <li>
               <a href={`mailto:${CONTACT_EMAIL}`} className="break-all hover:text-copper">
                 {CONTACT_EMAIL}
