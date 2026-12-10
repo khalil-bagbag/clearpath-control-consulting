@@ -1,5 +1,6 @@
 export const SITE_NAME = "Elva";
 export const CONTACT_EMAIL = "benkhalifamar@gmail.com";
+export const CONTACT_ADDRESS = "Tunis, Tunisie";
 export const CONTACT_PHONES = [
   { label: "+33 7 53 43 20 10", href: "tel:+33753432010" },
   { label: "+216 54 740 664", href: "tel:+21654740664" },

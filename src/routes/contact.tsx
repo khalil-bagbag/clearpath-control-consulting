@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
 
 import { PageIntro } from "@/components/page-intro";
-import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
 
 const TITLE = "Contact — Elva";
 const DESCRIPTION =
@@ -33,7 +33,7 @@ const DETAILS = [
     label: "Téléphone",
     items: CONTACT_PHONES.map((p) => ({ label: p.label, href: p.href as string | null })),
   },
-  { icon: MapPin, label: "Adresse", items: [{ label: "[Adresse du cabinet]", href: null }] },
+  { icon: MapPin, label: "Adresse", items: [{ label: CONTACT_ADDRESS, href: null }] },
 ];
 
 function ContactPage() {
