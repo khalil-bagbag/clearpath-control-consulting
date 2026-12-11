@@ -13,8 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AProposRouteImport } from './routes/a-propos'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DiagnosticRouteImport } from './routes/diagnostic'
+import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnAboutRouteImport } from './routes/en.about'
+import { Route as EnContactRouteImport } from './routes/en.contact'
+import { Route as EnDiagnosticRouteImport } from './routes/en.diagnostic'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as EnServicesIndexRouteImport } from './routes/en.services.index'
+import { Route as EnServicesSlugRouteImport } from './routes/en.services.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +42,26 @@ const DiagnosticRoute = DiagnosticRouteImport.update({
   path: '/diagnostic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnDiagnosticRoute = EnDiagnosticRouteImport.update({
+  id: '/en/diagnostic',
+  path: '/en/diagnostic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -46,22 +72,44 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnServicesIndexRoute = EnServicesIndexRouteImport.update({
+  id: '/en/services/',
+  path: '/en/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnServicesSlugRoute = EnServicesSlugRouteImport.update({
+  id: '/en/services/$slug',
+  path: '/en/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/diagnostic': typeof EnDiagnosticRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/en/': typeof EnIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/en/services/$slug': typeof EnServicesSlugRoute
+  '/en/services/': typeof EnServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/a-propos': typeof AProposRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/diagnostic': typeof EnDiagnosticRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/en': typeof EnIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/en/services/$slug': typeof EnServicesSlugRoute
+  '/en/services': typeof EnServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,8 +117,14 @@ export interface FileRoutesById {
   '/a-propos': typeof AProposRoute
   '/contact': typeof ContactRoute
   '/diagnostic': typeof DiagnosticRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/diagnostic': typeof EnDiagnosticRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/en/': typeof EnIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/en/services/$slug': typeof EnServicesSlugRoute
+  '/en/services/': typeof EnServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -79,24 +133,42 @@ export interface FileRouteTypes {
     | '/a-propos'
     | '/contact'
     | '/diagnostic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/diagnostic'
     | '/services/$slug'
+    | '/en/'
     | '/services/'
+    | '/en/services/$slug'
+    | '/en/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/a-propos'
     | '/contact'
     | '/diagnostic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/diagnostic'
     | '/services/$slug'
+    | '/en'
     | '/services'
+    | '/en/services/$slug'
+    | '/en/services'
   id:
     | '__root__'
     | '/'
     | '/a-propos'
     | '/contact'
     | '/diagnostic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/diagnostic'
     | '/services/$slug'
+    | '/en/'
     | '/services/'
+    | '/en/services/$slug'
+    | '/en/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -104,8 +176,14 @@ export interface RootRouteChildren {
   AProposRoute: typeof AProposRoute
   ContactRoute: typeof ContactRoute
   DiagnosticRoute: typeof DiagnosticRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnContactRoute: typeof EnContactRoute
+  EnDiagnosticRoute: typeof EnDiagnosticRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  EnIndexRoute: typeof EnIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  EnServicesSlugRoute: typeof EnServicesSlugRoute
+  EnServicesIndexRoute: typeof EnServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -138,6 +216,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiagnosticRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/diagnostic': {
+      id: '/en/diagnostic'
+      path: '/en/diagnostic'
+      fullPath: '/en/diagnostic'
+      preLoaderRoute: typeof EnDiagnosticRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -152,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/services/': {
+      id: '/en/services/'
+      path: '/en/services'
+      fullPath: '/en/services/'
+      preLoaderRoute: typeof EnServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/services/$slug': {
+      id: '/en/services/$slug'
+      path: '/en/services/$slug'
+      fullPath: '/en/services/$slug'
+      preLoaderRoute: typeof EnServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -160,8 +280,14 @@ const rootRouteChildren: RootRouteChildren = {
   AProposRoute: AProposRoute,
   ContactRoute: ContactRoute,
   DiagnosticRoute: DiagnosticRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnContactRoute: EnContactRoute,
+  EnDiagnosticRoute: EnDiagnosticRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  EnIndexRoute: EnIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  EnServicesSlugRoute: EnServicesSlugRoute,
+  EnServicesIndexRoute: EnServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,37 @@
+import { CallToAction, PageIntro } from "@/components/page-intro";
+import { COPY } from "@/lib/copy";
+import { useLocale } from "@/lib/i18n";
+
+export function AboutPage() {
+  const t = COPY[useLocale()].about;
+  return (
+    <>
+      <PageIntro eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1fr_1.4fr] md:py-24">
+        <div>
+          <p className="eyebrow">{t.approachEyebrow}</p>
+          <h2 className="mt-4 text-3xl leading-tight">{t.approachTitle}</h2>
+        </div>
+        <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+          {t.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+      </section>
+      <section className="border-y border-border bg-paper-deep">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+          <p className="eyebrow">{t.principlesEyebrow}</p>
+          <dl className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+            {t.principles.map((p) => (
+              <div key={p.title} className="border-t-2 border-primary pt-5">
+                <dt className="font-display text-2xl">{p.title}</dt>
+                <dd className="mt-3 leading-relaxed text-muted-foreground">{p.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+      <CallToAction />
+    </>
+  );
+}

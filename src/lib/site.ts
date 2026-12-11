@@ -1,17 +1,11 @@
+import type { Locale } from "./i18n";
+import { SERVICES_EN } from "./services.en";
+
 export const SITE_NAME = "Elva";
 export const CONTACT_EMAIL = "benkhalifamar@gmail.com";
-export const CONTACT_ADDRESS = "Tunis, Tunisie";
 export const CONTACT_PHONES = [
   { label: "+33 7 53 43 20 10", href: "tel:+33753432010" },
   { label: "+216 54 740 664", href: "tel:+21654740664" },
-] as const;
-
-export const NAV_ITEMS = [
-  { to: "/", label: "Accueil" },
-  { to: "/services", label: "Services" },
-  { to: "/diagnostic", label: "Diagnostic" },
-  { to: "/a-propos", label: "À propos" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 export type ServiceItem = { title: string; text: string };
@@ -269,21 +263,24 @@ export function serviceItems(service: Service): ServiceItem[] {
   return service.groups.flatMap((g) => g.items);
 }
 
-export const STEPS = [
-  {
-    title: "Diagnostic",
-    text: "Nous passons en revue vos chiffres, vos outils et vos habitudes de pilotage pour repérer ce qui manque à vos décisions.",
-  },
-  {
-    title: "Cadrage",
-    text: "Nous fixons ensemble les indicateurs, le rythme de suivi et les responsabilités de chacun.",
-  },
-  {
-    title: "Mise en place",
-    text: "Nous construisons les tableaux de bord, le budget et les modèles de coûts à partir de vos données réelles.",
-  },
-  {
-    title: "Suivi",
-    text: "Chaque mois, nous lisons les résultats avec vous et ajustons le cap quand il le faut.",
-  },
-] as const;
+/** The catalogue in one language; both languages share codes, order and structure. */
+export function getServices(locale: Locale): Service[] {
+  return locale === "en" ? SERVICES_EN : SERVICES;
+}
+
+/** Slug of the same palier in another language, for the language switch. */
+export function translateSlug(slug: string, from: Locale, to: Locale): string | undefined {
+  const code = getServices(from).find((s) => s.slug === slug)?.code;
+  return getServices(to).find((s) => s.code === code)?.slug;
+}
+
+/** What the header shows under a palier: its projets when it has some, else its prestations. */
+export function subEntries(service: Service): { hasProjects: boolean; titles: string[] } {
+  const hasProjects = service.groups.some((g) => g.title !== null);
+  return {
+    hasProjects,
+    titles: hasProjects
+      ? service.groups.map((g) => g.title ?? "")
+      : serviceItems(service).map((item) => item.title),
+  };
+}

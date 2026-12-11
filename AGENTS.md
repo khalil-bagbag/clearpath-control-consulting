@@ -31,12 +31,15 @@ use the editor.
 
 ## Project rules
 
-- Shared copy (site name, nav, services, method steps) lives in `src/lib/site.ts`; pages import it. Why: one place to rename or reword.
-- Header and footer wrap `<Outlet />` in `src/routes/__root.tsx`; each page is its own route file with its own `head()`. Why: crawlable pages and share cards.
+- Every interface text lives in `src/lib/copy.ts`, once per language (`COPY.fr`, `COPY.en`, same shape); the catalogue lives in `src/lib/site.ts` (French) and `src/lib/services.en.ts` (English), read through `getServices(locale)`. Why: one place to reword, and no page can miss a language.
+- Header and footer wrap `<Outlet />` in `src/routes/__root.tsx`; each page is a thin route file with its own `head()` that renders a shared component from `src/components/pages/`. Why: crawlable pages and share cards, one page body for both languages.
 - The site is a showcase with no contact form and no stored data; `/contact` only shows contact details, and the `contact_submissions` table is deprecated and unused. Why: the owner chose a brochure site.
 - Colors and fonts are tokens in `src/styles.css` (`copper`, `ink`, `paper-deep`, `font-display`); no hard-coded colors in components. Why: one visual system.
 - `/diagnostic` calls `getDiagnostic` (`src/lib/diagnostic.functions.ts`), which calls the AI Gateway SDK in `src/lib/diagnostic.server.ts`; `parseDiagnostic` keeps only codes present in `SERVICES`. Nothing is stored. Why: recommendations must stay within the real offer.
 - AI Gateway model types live in `src/generated/ai-gateway`; regenerate with `bunx ai-gateway generate --model <slug>` after changing a model, never edit by hand.
-- Each palier in `SERVICES` (`src/lib/site.ts`) has a `slug` and `groups` of items; `/services` lists them and `/services/$slug` (`src/routes/services.$slug.tsx`) shows one, with an extra projet level only when a group has a title. Why: the catalogue has two or three levels depending on the palier.
+- Each palier has a `slug` per language and `groups` of items; the list page shows them and the `$slug` route shows one, with an extra projet level only when a group has a title; `?item=<n>` opens the nth sub-category. Why: the catalogue has two or three levels depending on the palier.
 - Service overview photos are mapped by service code in `src/lib/service-photos.ts` and shared by the home and services pages. Why: each palier keeps the same visual identity without changing catalogue data.
-- The header's Services entry is a click-to-open list built from `SERVICES` in catalogue order (`src/components/site-header.tsx`), on desktop and in the mobile menu. Why: the owner wants every palier reachable from the header.
+- The header's Services entry lists `getServices(locale)` in catalogue order with each palier's sub-categories (`subEntries`): beside the list on pointer hover on desktop, unfolded on tap in the mobile menu (`src/components/site-header.tsx`). Why: the owner wants sub-categories reachable from the header, on phones too.
+
+- French pages have no URL prefix and English pages live under `/en` as separate route files (`src/routes/en.*.tsx`); `PATHS`, `parsePath` and `useLocale` in `src/lib/i18n.ts` derive the language from the URL, and in-app links go through `PageLink`/`ServiceLink` (`src/components/locale-link.tsx`). Why: both languages are crawlable and a visitor stays in the language they chose.
+- `getDiagnostic` takes the page language and answers in it; both catalogues must keep the same codes and structure (`src/test/i18n.test.ts`). Why: recommendations and the language switch map paliers by code.
