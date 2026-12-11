@@ -10,10 +10,12 @@ export const DIAGNOSTIC_MAX = 2000;
 /** Who is asking: company, e-mail and phone number are all required (the owner's choice). */
 export const DIAGNOSTIC_PHONE_REQUIRED = true;
 
+export const diagnosticEmailSchema = z.email().max(255);
+
 export const diagnosticInputSchema = z
   .object({
     company: z.string().trim().min(2).max(120),
-    email: z.email().max(255),
+    email: diagnosticEmailSchema,
     phoneCountry: z.string().refine(isPhoneCountry),
     phone: z.string().trim().max(30),
     description: z.string().trim().min(DIAGNOSTIC_MIN).max(DIAGNOSTIC_MAX),

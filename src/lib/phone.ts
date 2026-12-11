@@ -32,3 +32,10 @@ export function toInternationalPhone(country: string, phone: string): string | n
   const parsed = parsePhoneNumberFromString(phone, country);
   return parsed?.isValid() ? parsed.number : null;
 }
+
+/** The number as people read it (+33 7 55 30 55 49), or null when it is not valid for that country. */
+export function formatInternationalPhone(country: string, phone: string): string | null {
+  if (!isPhoneCountry(country)) return null;
+  const parsed = parsePhoneNumberFromString(phone, country);
+  return parsed?.isValid() ? parsed.formatInternational() : null;
+}

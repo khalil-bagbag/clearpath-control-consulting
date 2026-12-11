@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -13,6 +14,7 @@ import {
   DIAGNOSTIC_MAX,
   DIAGNOSTIC_MIN,
   DIAGNOSTIC_PHONE_REQUIRED,
+  diagnosticEmailSchema,
   diagnosticInputSchema,
 } from "@/lib/diagnostic-schema";
 import { getDiagnostic } from "@/lib/diagnostic.functions";
@@ -23,7 +25,7 @@ import {
   type DiagnosticSession,
 } from "@/lib/diagnostic-session";
 import { useLocale } from "@/lib/i18n";
-import { phoneCountryOptions } from "@/lib/phone";
+import { formatInternationalPhone, phoneCountryOptions } from "@/lib/phone";
 import { getServices } from "@/lib/site";
 
 type FieldErrors = Partial<Record<"company" | "email" | "phone" | "description", string>>;
@@ -60,6 +62,28 @@ export function DiagnosticPage() {
     update({ description: value });
   }
   const inputError = errors.description ?? null;
+  const hydrated = useHydrated();
+  const [touched, setTouched] = useState<{ email?: true; phone?: true }>({});
+  const emailOk = diagnosticEmailSchema.safeParse(email.trim()).success;
+  const phoneFormatted = formatInternationalPhone(phoneCountry, phone);
+  const emailError =
+    errors.email ?? (touched.email && email.trim() !== "" && !emailOk ? t.emailError : undefined);
+  const phoneError =
+    errors.phone ??
+    (touched.phone && phone.trim() !== "" && !phoneFormatted ? t.phoneError : undefined);
+  const required = (
+    <span className="text-destructive" title={t.requiredMark}>
+      {" "}
+      <span aria-hidden="true">*</span>
+      <span className="sr-only">({t.requiredMark})</span>
+    </span>
+  );
+  const valid = (text: string) => (
+    <p className="flex items-center gap-1.5 text-sm font-medium text-copper">
+      <Check className="size-4 shrink-0" aria-hidden="true" />
+      {text}
+    </p>
+  );
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,23 +124,39 @@ export function DiagnosticPage() {
     <>
       <PageIntro eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <form onSubmit={onSubmit} noValidate className="h-fit space-y-5">
+        <form method="post" onSubmit={onSubmit} noValidate className="h-fit space-y-5">
+          <p className="text-sm text-muted-foreground">
+            <span className="text-destructive" aria-hidden="true">
+              *
+            </span>{" "}
+            {t.requiredLegend}
+          </p>
           <div className="space-y-2">
-            <Label htmlFor="company">{t.companyLabel}</Label>
+            <Label htmlFor="company">
+              {t.companyLabel}
+              {required}
+            </Label>
             <Input
               id="company"
               name="organization"
               autoComplete="organization"
               maxLength={120}
               value={company}
-              onChange={(e) => update({ company: e.target.value })}
+              required
+              onChange={(e) => {
+                update({ company: e.target.value });
+                setErrors(({ company: _c, ...rest }) => rest);
+              }}
               className="h-11 bg-card"
               aria-invalid={Boolean(errors.company)}
             />
             {errors.company ? <p className="text-sm text-destructive">{errors.company}</p> : null}
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email">{t.emailLabel}</Label>
+            <Label htmlFor="email">
+              {t.emailLabel}
+              {required}
+            </Label>
             <Input
               id="email"
               name="email"
@@ -125,16 +165,30 @@ export function DiagnosticPage() {
               autoComplete="email"
               maxLength={255}
               value={email}
-              onChange={(e) => update({ email: e.target.value })}
+              required
+              onChange={(e) => {
+                update({ email: e.target.value });
+                setErrors(({ email: _e, ...rest }) => rest);
+              }}
+              onBlur={() => setTouched((previous) => ({ ...previous, email: true }))}
               className="h-11 bg-card"
-              aria-invalid={Boolean(errors.email)}
+              aria-invalid={Boolean(emailError)}
+              aria-describedby="email-status"
             />
-            {errors.email ? <p className="text-sm text-destructive">{errors.email}</p> : null}
+            <div id="email-status" aria-live="polite">
+              {emailError ? (
+                <p className="text-sm text-destructive">{emailError}</p>
+              ) : emailOk ? (
+                valid(t.emailValid)
+              ) : null}
+            </div>
           </div>
           <div className="space-y-2">
             <Label htmlFor="phone">
               {t.phoneLabel}
-              {DIAGNOSTIC_PHONE_REQUIRED ? null : (
+              {DIAGNOSTIC_PHONE_REQUIRED ? (
+                required
+              ) : (
                 <span className="font-normal text-muted-foreground"> ({t.optional})</span>
               )}
             </Label>
@@ -144,7 +198,10 @@ export function DiagnosticPage() {
                 name="country"
                 autoComplete="country"
                 value={phoneCountry}
-                onChange={(e) => update({ phoneCountry: e.target.value })}
+                onChange={(e) => {
+                  update({ phoneCountry: e.target.value });
+                  setErrors(({ phone: _p, ...rest }) => rest);
+                }}
                 className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-2 text-base shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring md:text-sm"
               >
                 {countries.map((option) => (
@@ -161,15 +218,30 @@ export function DiagnosticPage() {
                 autoComplete="tel-national"
                 maxLength={30}
                 value={phone}
-                onChange={(e) => update({ phone: e.target.value })}
+                required={DIAGNOSTIC_PHONE_REQUIRED}
+                onChange={(e) => {
+                  update({ phone: e.target.value });
+                  setErrors(({ phone: _p, ...rest }) => rest);
+                }}
+                onBlur={() => setTouched((previous) => ({ ...previous, phone: true }))}
                 className="h-11 bg-card"
-                aria-invalid={Boolean(errors.phone)}
+                aria-invalid={Boolean(phoneError)}
+                aria-describedby="phone-status"
               />
             </div>
-            {errors.phone ? <p className="text-sm text-destructive">{errors.phone}</p> : null}
+            <div id="phone-status" aria-live="polite">
+              {phoneError ? (
+                <p className="text-sm text-destructive">{phoneError}</p>
+              ) : phoneFormatted ? (
+                valid(t.phoneValid(phoneFormatted))
+              ) : null}
+            </div>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">{t.label}</Label>
+            <Label htmlFor="description">
+              {t.label}
+              {required}
+            </Label>
             <Textarea
               id="description"
               rows={8}
@@ -218,7 +290,7 @@ export function DiagnosticPage() {
 
           <button
             type="submit"
-            disabled={mutation.isPending}
+            disabled={!hydrated || mutation.isPending}
             className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60 sm:w-auto"
           >
             {mutation.isPending ? (
