@@ -92,27 +92,6 @@ const fr = {
     diagEyebrow: "Diagnostic en ligne",
     diagTitle: "Décrivez vos enjeux, découvrez les prestations qui vous correspondent.",
     diagButton: "Faire le diagnostic",
-    methodEyebrow: "Notre méthode",
-    methodTitle: "Du diagnostic au suivi mensuel, en quatre temps.",
-    step: "Étape",
-    steps: [
-      {
-        title: "Diagnostic",
-        text: "Nous passons en revue vos chiffres, vos outils et vos habitudes de pilotage pour repérer ce qui manque à vos décisions.",
-      },
-      {
-        title: "Cadrage",
-        text: "Nous fixons ensemble les indicateurs, le rythme de suivi et les responsabilités de chacun.",
-      },
-      {
-        title: "Mise en place",
-        text: "Nous construisons les tableaux de bord, le budget et les modèles de coûts à partir de vos données réelles.",
-      },
-      {
-        title: "Suivi",
-        text: "Chaque mois, nous lisons les résultats avec vous et ajustons le cap quand il le faut.",
-      },
-    ],
   },
   services: {
     metaTitle: "Services de contrôle de gestion — EXIVAL Consulting",
@@ -336,27 +315,6 @@ const en: Copy = {
     diagEyebrow: "Online assessment",
     diagTitle: "Describe your challenges and find the services that fit you.",
     diagButton: "Start the assessment",
-    methodEyebrow: "Our method",
-    methodTitle: "From assessment to monthly follow-up, in four steps.",
-    step: "Step",
-    steps: [
-      {
-        title: "Assessment",
-        text: "We review your numbers, your tools and the way you steer the business to spot what your decisions are missing.",
-      },
-      {
-        title: "Scoping",
-        text: "Together we set the indicators, the review rhythm and everyone's responsibilities.",
-      },
-      {
-        title: "Set-up",
-        text: "We build the dashboards, the budget and the cost models from your real data.",
-      },
-      {
-        title: "Follow-up",
-        text: "Every month, we read the results with you and adjust course when needed.",
-      },
-    ],
   },
   services: {
     metaTitle: "Management control services — EXIVAL Consulting",

@@ -147,24 +147,6 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-paper-deep">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-          <p className="eyebrow">{t.methodEyebrow}</p>
-          <h2 className="mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">{t.methodTitle}</h2>
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {t.steps.map((step, i) => (
-              <li key={step.title} className="border-t-2 border-primary pt-5">
-                <p className="font-mono text-xs text-muted-foreground">
-                  {t.step} {i + 1}
-                </p>
-                <h3 className="mt-2 text-xl">{step.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
       <CallToAction />
     </>
   );
