@@ -6,6 +6,34 @@ const output = (recommendations: { code: string; reason: string }[]) =>
   JSON.stringify({ summary: "Résumé.", recommendations, first_step: "Faire le point." });
 
 describe("parseDiagnostic", () => {
+  it.each(["fr", "en"] as const)(
+    "preserves all five matching pillars in %s without truncation",
+    (locale) => {
+      const result = parseDiagnostic(
+        output([
+          { code: "01", reason: "" },
+          { code: "02", reason: "" },
+          { code: "03", reason: "" },
+          { code: "04", reason: "" },
+          { code: "05", reason: "" },
+        ]),
+        locale,
+      );
+      expect(result?.recommendations.map((item) => item.code)).toEqual([
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+      ]);
+    },
+  );
+
+  it("keeps a targeted need classified in a single pillar", () => {
+    const result = parseDiagnostic(output([{ code: "02", reason: "" }]), "fr");
+    expect(result?.recommendations.map((item) => item.code)).toEqual(["02"]);
+  });
+
   it("keeps only services Elva offers, once each, in order", () => {
     const raw = output([
       { code: "03", reason: "Stocks." },

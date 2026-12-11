@@ -61,7 +61,8 @@ export function DiagnosticPage() {
   const outcome =
     mutation.data ?? (session.result ? { ok: true as const, result: session.result } : undefined);
   const errorMessage = mutation.isError ? t.failure : outcome && !outcome.ok ? outcome.error : null;
-  const primary = outcome?.ok ? outcome.result.recommendations[0] : undefined;
+  const recommendations = outcome?.ok ? outcome.result.recommendations : [];
+  const matchedCodes = new Set(recommendations.map((item) => item.code));
 
   return (
     <>
@@ -143,34 +144,34 @@ export function DiagnosticPage() {
             >
               <p className="text-destructive">{errorMessage}</p>
             </div>
-          ) : outcome?.ok && primary ? (
+          ) : outcome?.ok && recommendations.length > 0 ? (
             <article className="overflow-hidden rounded-lg border border-border bg-card">
               <div className="border-b border-border bg-primary p-6 text-primary-foreground sm:p-8">
                 <p className="font-mono text-xs uppercase tracking-[0.14em] text-copper-light">
                   {t.primaryEyebrow}
                 </p>
                 <p className="mt-3 text-lg font-medium leading-relaxed sm:text-xl">
-                  {t.primaryStatement(primary.code, primary.title)}
+                  {t.primaryStatement(recommendations)}
                 </p>
               </div>
               <div className="border-b border-border p-6 sm:p-8">
                 <p className="eyebrow">{t.pillarsLabel}</p>
                 <ol className="mt-4 space-y-2">
                   {services.map((service) => {
-                    const isPrimary = service.code === primary.code;
+                    const isMatched = matchedCodes.has(service.code);
                     return (
                       <li
                         key={service.code}
-                        aria-current={isPrimary ? "true" : undefined}
+                        aria-current={isMatched ? "true" : undefined}
                         className={`flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${
-                          isPrimary
+                          isMatched
                             ? "border-copper bg-copper/8 font-medium text-foreground"
                             : "border-border bg-background text-muted-foreground"
                         }`}
                       >
                         <span
                           className={`flex size-7 shrink-0 items-center justify-center rounded font-mono text-xs font-semibold ${
-                            isPrimary
+                            isMatched
                               ? "bg-copper text-copper-foreground"
                               : "bg-secondary text-muted-foreground"
                           }`}
@@ -178,7 +179,7 @@ export function DiagnosticPage() {
                           {service.code}
                         </span>
                         <span className="min-w-0 flex-1 leading-snug">{service.title}</span>
-                        {isPrimary ? (
+                        {isMatched ? (
                           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-copper px-2.5 py-0.5 text-xs font-medium text-copper-foreground">
                             <Check className="size-3.5" aria-hidden="true" />
                             {t.matchedBadge}
