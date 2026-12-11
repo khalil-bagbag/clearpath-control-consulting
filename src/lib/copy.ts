@@ -45,18 +45,19 @@ const fr = {
   },
   identity: {
     eyebrow: "Notre identité",
-    title: "Quatre lettres, une façon de travailler.",
-    lead: "ELVA réunit ce que nous apportons à chaque mission.",
+    title: "Cinq piliers, une façon de travailler.",
+    lead: "EXIVAL réunit ce que nous apportons à chaque mission.",
     sloganLabel: "Notre slogan",
     texts: [
       "Des organisations fiables et performantes, de l'atelier à la direction.",
-      "Éliminer les gaspillages pour concentrer l'effort sur l'essentiel.",
-      "Mesurer la valeur créée et la faire grandir.",
+      "Moderniser les outils, les méthodes et le pilotage grâce à la data et au digital.",
+      "Mesurer la valeur créée et améliorer la performance.",
       "Des chiffres fiables et un contrôle de gestion qui éclaire les décisions.",
+      "Éliminer les gaspillages pour concentrer l'effort sur l'essentiel.",
     ],
   },
   home: {
-    metaTitle: "ELVA Consulting — Conseil en contrôle de gestion pour PME et ETI",
+    metaTitle: "EXIVAL Consulting — Conseil en contrôle de gestion pour PME et ETI",
     metaDescription:
       "Performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.",
     introEyebrow: "Qui sommes-nous",
@@ -114,7 +115,7 @@ const fr = {
     ],
   },
   services: {
-    metaTitle: "Services de contrôle de gestion — ELVA Consulting",
+    metaTitle: "Services de contrôle de gestion — EXIVAL Consulting",
     metaDescription:
       "Performance financière, contrôle de gestion social, stocks et inventaires, projets et industrialisation, excellence opérationnelle : le détail de nos interventions.",
     eyebrow: "Services",
@@ -124,7 +125,7 @@ const fr = {
     discover: "Découvrir",
   },
   detail: {
-    fallbackTitle: "Services — ELVA Consulting",
+    fallbackTitle: "Services — EXIVAL Consulting",
     breadcrumb: "Fil d'Ariane",
     tier: (code: string) => `Palier ${code}`,
     count: (n: number) => `${n} prestations`,
@@ -142,7 +143,7 @@ const fr = {
     seeServices: "Voir nos services",
   },
   about: {
-    metaTitle: "À propos — ELVA Consulting",
+    metaTitle: "À propos — EXIVAL Consulting",
     metaDescription:
       "Un cabinet de conseil en contrôle de gestion qui travaille aux côtés des dirigeants : notre approche et nos engagements.",
     eyebrow: "À propos",
@@ -175,9 +176,9 @@ const fr = {
     ],
   },
   contact: {
-    metaTitle: "Contact — ELVA Consulting",
+    metaTitle: "Contact — EXIVAL Consulting",
     metaDescription:
-      "Les coordonnées du cabinet ELVA, conseil en contrôle de gestion : adresse, téléphone et e-mail.",
+      "Les coordonnées du cabinet EXIVAL, conseil en contrôle de gestion : adresse, téléphone et e-mail.",
     eyebrow: "Contact",
     title: "Parlons de votre situation.",
     lead: "Un appel ou un e-mail suffit pour convenir d'un premier échange.",
@@ -186,12 +187,12 @@ const fr = {
     addressLabel: "Adresse",
   },
   diagnostic: {
-    metaTitle: "Diagnostic — Quelles prestations ELVA pour vos enjeux ?",
+    metaTitle: "Diagnostic — Quelles prestations EXIVAL pour vos enjeux ?",
     metaDescription:
-      "Décrivez vos enjeux de contrôle de gestion en quelques lignes et recevez les prestations ELVA les plus adaptées à votre situation.",
+      "Décrivez vos enjeux de contrôle de gestion en quelques lignes et recevez les prestations EXIVAL les plus adaptées à votre situation.",
     eyebrow: "Diagnostic",
     title: "Décrivez vos enjeux, nous vous orientons.",
-    lead: "Quelques lignes sur votre situation suffisent. Une intelligence artificielle les analyse et vous indique les prestations ELVA les plus adaptées.",
+    lead: "Quelques lignes sur votre situation suffisent. Une intelligence artificielle les analyse et vous indique les prestations EXIVAL les plus adaptées.",
     label: "Votre situation",
     placeholder: "Activité, taille de l'entreprise, ce qui vous manque pour piloter…",
     notStored: "Rien n'est enregistré sur ce site.",
@@ -209,7 +210,7 @@ const fr = {
     pendingText: "Nous lisons votre description. Cela prend généralement quelques secondes.",
     issue: "Votre enjeu",
     firstStep: "Premier pas",
-    talk: "En parler avec ELVA",
+    talk: "En parler avec EXIVAL",
     aiNote: "Recommandation générée par une IA, à confirmer lors d'un échange avec le cabinet.",
     emptyEyebrow: "Vos recommandations",
     emptyText:
@@ -265,18 +266,19 @@ const en: Copy = {
   },
   identity: {
     eyebrow: "Our identity",
-    title: "Four letters, one way of working.",
-    lead: "ELVA brings together what we deliver on every engagement.",
+    title: "Five pillars, one way of working.",
+    lead: "EXIVAL brings together what we deliver on every engagement.",
     sloganLabel: "Our slogan",
     texts: [
       "Reliable, high-performing organisations, from the shop floor to the boardroom.",
-      "Cutting waste to focus effort on what matters.",
-      "Measuring the value created and making it grow.",
+      "Modernising tools, methods and steering through data and digital.",
+      "Measuring the value created and improving performance.",
       "Reliable numbers and management control that sheds light on decisions.",
+      "Cutting waste to focus effort on what matters.",
     ],
   },
   home: {
-    metaTitle: "ELVA Consulting — Management control consulting for SMEs and mid-caps",
+    metaTitle: "EXIVAL Consulting — Management control consulting for SMEs and mid-caps",
     metaDescription:
       "Financial performance, HR cost control, inventory, industrial projects and operational excellence: we help leaders of small and mid-sized companies steer with clear numbers.",
     introEyebrow: "Who we are",
@@ -334,7 +336,7 @@ const en: Copy = {
     ],
   },
   services: {
-    metaTitle: "Management control services — ELVA Consulting",
+    metaTitle: "Management control services — EXIVAL Consulting",
     metaDescription:
       "Financial performance, HR cost and workforce management, inventory accuracy, project financial control and operational excellence: what we do in detail.",
     eyebrow: "Services",
@@ -344,7 +346,7 @@ const en: Copy = {
     discover: "Discover",
   },
   detail: {
-    fallbackTitle: "Services — ELVA Consulting",
+    fallbackTitle: "Services — EXIVAL Consulting",
     breadcrumb: "Breadcrumb",
     tier: (code: string) => `Service line ${code}`,
     count: (n: number) => `${n} services`,
@@ -362,7 +364,7 @@ const en: Copy = {
     seeServices: "See our services",
   },
   about: {
-    metaTitle: "About — ELVA Consulting",
+    metaTitle: "About — EXIVAL Consulting",
     metaDescription:
       "A management control consulting firm that works alongside business leaders: our approach and our commitments.",
     eyebrow: "About",
@@ -395,9 +397,9 @@ const en: Copy = {
     ],
   },
   contact: {
-    metaTitle: "Contact — ELVA Consulting",
+    metaTitle: "Contact — EXIVAL Consulting",
     metaDescription:
-      "Contact details for ELVA, management control consulting: address, phone and email.",
+      "Contact details for EXIVAL, management control consulting: address, phone and email.",
     eyebrow: "Contact",
     title: "Let's talk about your situation.",
     lead: "A call or an email is all it takes to arrange a first conversation.",
@@ -406,12 +408,12 @@ const en: Copy = {
     addressLabel: "Address",
   },
   diagnostic: {
-    metaTitle: "Assessment — Which ELVA services fit your challenges?",
+    metaTitle: "Assessment — Which EXIVAL services fit your challenges?",
     metaDescription:
-      "Describe your management control challenges in a few lines and get the ELVA services best suited to your situation.",
+      "Describe your management control challenges in a few lines and get the EXIVAL services best suited to your situation.",
     eyebrow: "Assessment",
     title: "Describe your challenges, we point the way.",
-    lead: "A few lines about your situation are enough. An artificial intelligence reads them and tells you which ELVA services fit best.",
+    lead: "A few lines about your situation are enough. An artificial intelligence reads them and tells you which EXIVAL services fit best.",
     label: "Your situation",
     placeholder: "Business, company size, what you are missing to steer…",
     notStored: "Nothing is stored on this site.",
@@ -429,7 +431,7 @@ const en: Copy = {
     pendingText: "We are reading your description. This usually takes a few seconds.",
     issue: "Your challenge",
     firstStep: "First step",
-    talk: "Talk to ELVA about it",
+    talk: "Talk to EXIVAL about it",
     aiNote: "Recommendation generated by an AI, to be confirmed in a conversation with the firm.",
     emptyEyebrow: "Your recommendations",
     emptyText:

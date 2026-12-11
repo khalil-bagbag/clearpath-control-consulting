@@ -2,7 +2,7 @@ import { COPY } from "@/lib/copy";
 import { useLocale } from "@/lib/i18n";
 import { NAME_LETTERS, SLOGAN } from "@/lib/site";
 
-/** What the four letters of ELVA stand for, read top to bottom, with the slogan. `heading` is h1 where the section opens the page. */
+/** What the five pillars of EXIVAL stand for, read top to bottom, with the slogan. `heading` is h1 where the section opens the page. */
 export function NameMeaning({ heading: Heading = "h2" }: { heading?: "h1" | "h2" }) {
   const t = COPY[useLocale()].identity;
   return (
@@ -30,7 +30,11 @@ export function NameMeaning({ heading: Heading = "h2" }: { heading?: "h1" | "h2"
             >
               <span
                 aria-hidden="true"
-                className={`flex size-16 shrink-0 items-center justify-center rounded-lg text-4xl font-semibold sm:size-20 sm:text-5xl ${
+                className={`flex size-16 shrink-0 items-center justify-center rounded-lg font-semibold sm:size-20 ${
+                  entry.letter.length > 1
+                    ? "text-2xl tracking-tight sm:text-3xl"
+                    : "text-4xl sm:text-5xl"
+                } ${
                   entry.letter === "V"
                     ? "bg-copper text-copper-foreground"
                     : "bg-primary text-primary-foreground"

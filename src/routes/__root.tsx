@@ -84,14 +84,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ELVA Consulting — Contrôle de gestion" },
+      { title: "EXIVAL Consulting — Contrôle de gestion" },
       {
         name: "description",
         content:
           "Cabinet de conseil en contrôle de gestion : performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle.",
       },
-      { name: "author", content: "ELVA Consulting" },
-      { property: "og:title", content: "ELVA Consulting — Contrôle de gestion" },
+      { name: "author", content: "EXIVAL Consulting" },
+      { property: "og:title", content: "EXIVAL Consulting — Contrôle de gestion" },
       {
         property: "og:description",
         content:

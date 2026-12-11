@@ -1,14 +1,15 @@
 import type { Locale } from "./i18n";
 import { SERVICES_EN } from "./services.en";
 
-export const SITE_NAME = "ELVA Consulting";
+export const SITE_NAME = "EXIVAL Consulting";
 /** The firm's slogan and the meaning of its name, as given by the owner; same in every language. */
 export const SLOGAN = "Think Lean. Drive Finance.";
 export const NAME_LETTERS = [
-  { letter: "E", word: "Excellence" },
-  { letter: "L", word: "Lean" },
+  { letter: "EX", word: "Excellence" },
+  { letter: "I", word: "Innovation" },
   { letter: "V", word: "Value" },
   { letter: "A", word: "Accounting & Management Control" },
+  { letter: "L", word: "Lean" },
 ] as const;
 export const CONTACT_EMAIL = "benkhalifamar@gmail.com";
 export const CONTACT_PHONES = [
