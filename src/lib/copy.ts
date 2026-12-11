@@ -23,8 +23,6 @@ const fr = {
     seeAll: "Voir tout le palier",
   },
   footer: {
-    tagline:
-      "Conseil en contrôle de gestion pour les dirigeants de PME et d'ETI qui veulent piloter avec des chiffres clairs.",
     plan: "Plan",
     details: "Coordonnées",
   },
@@ -247,8 +245,6 @@ const en: Copy = {
     seeAll: "See the full service line",
   },
   footer: {
-    tagline:
-      "Management control consulting for leaders of small and mid-sized companies who want to steer with clear numbers.",
     plan: "Sitemap",
     details: "Contact details",
   },

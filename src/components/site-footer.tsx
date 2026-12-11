@@ -13,9 +13,6 @@ export function SiteFooter() {
         <div>
           <Logo className="h-14 w-auto" onDark />
           <p className="mt-4 font-display text-lg text-ink-foreground">{SLOGAN}</p>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
-            {t.footer.tagline}
-          </p>
         </div>
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-foreground/50">
