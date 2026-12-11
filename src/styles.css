@@ -76,16 +76,16 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-paper-deep: var(--paper-deep);
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* One typeface site-wide: numbers and labels use it too. */
+  --font-mono: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.98 0.004 260);
+  --background: oklch(1 0 0);
   --foreground: oklch(0.2 0.04 265);
-  --card: oklch(0.995 0.002 260);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.04 265);
   --popover: oklch(0.995 0.002 260);
   --popover-foreground: oklch(0.2 0.04 265);
@@ -175,28 +175,24 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 600;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
 }
 
-@utility ledger-lines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 31px,
-    color-mix(in oklab, var(--border) 70%, transparent) 31px,
-    color-mix(in oklab, var(--border) 70%, transparent) 32px
-  );
+/* Titles outside h1-h3: same typeface as the rest, heavier. */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-weight: 600;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--copper);
 }
-

@@ -154,7 +154,7 @@ export function DiagnosticPage() {
               </p>
             </article>
           ) : (
-            <div className="ledger-lines rounded-lg border border-dashed border-border p-6 sm:p-8">
+            <div className="rounded-lg border border-dashed border-border p-6 sm:p-8">
               <p className="eyebrow">{t.emptyEyebrow}</p>
               <p className="mt-4 text-muted-foreground">{t.emptyText}</p>
             </div>

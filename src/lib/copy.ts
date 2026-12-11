@@ -59,11 +59,6 @@ const fr = {
     metaTitle: "ELVA Consulting — Conseil en contrôle de gestion pour PME et ETI",
     metaDescription:
       "Performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.",
-    eyebrow: "Conseil en contrôle de gestion",
-    titleBefore: "Des chiffres clairs pour ",
-    titleEm: "décider",
-    titleAfter: " juste.",
-    lead: "Nous aidons les dirigeants de PME et d'ETI à comprendre où se crée leur marge, à tenir leur budget et à anticiper plutôt que constater.",
     servicesEyebrow: "Nos services",
     servicesTitle: "Cinq domaines pour reprendre la main sur vos chiffres.",
     servicesLink: "Le détail de chaque service",
@@ -259,11 +254,6 @@ const en: Copy = {
     metaTitle: "ELVA Consulting — Management control consulting for SMEs and mid-caps",
     metaDescription:
       "Financial performance, HR cost control, inventory, industrial projects and operational excellence: we help leaders of small and mid-sized companies steer with clear numbers.",
-    eyebrow: "Management control consulting",
-    titleBefore: "Clear numbers to ",
-    titleEm: "decide",
-    titleAfter: " well.",
-    lead: "We help leaders of small and mid-sized companies understand where their margin comes from, keep to their budget and anticipate rather than look back.",
     servicesEyebrow: "Our services",
     servicesTitle: "Five areas to take back control of your numbers.",
     servicesLink: "Details of each service",

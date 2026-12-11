@@ -360,7 +360,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
         <PageLink locale={locale} page="home" className="flex min-w-0 items-center" onClick={close}>
-          <Logo className="h-7 w-auto shrink-0 text-primary" />
+          <Logo className="h-11 w-auto shrink-0 text-primary" />
         </PageLink>
 
         <div className="flex shrink-0 items-center gap-3 md:gap-5 lg:gap-8">

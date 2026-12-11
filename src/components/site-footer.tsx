@@ -11,8 +11,8 @@ export function SiteFooter() {
     <footer className="bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <Logo className="h-8 w-auto" onDark />
-          <p className="mt-4 font-display text-lg italic text-ink-foreground">{SLOGAN}</p>
+          <Logo className="h-14 w-auto" onDark />
+          <p className="mt-4 font-display text-lg text-ink-foreground">{SLOGAN}</p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
             {t.footer.tagline}
           </p>

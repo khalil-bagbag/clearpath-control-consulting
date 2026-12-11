@@ -139,7 +139,7 @@ export function ServiceDetailPage({
 
   return (
     <>
-      <section className="ledger-lines border-b border-border">
+      <section className="border-b border-border">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 md:py-20">
           <nav
             aria-label={t.breadcrumb}

@@ -15,21 +15,7 @@ export function HomePage() {
 
   return (
     <>
-      <section className="ledger-lines border-b border-border">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-          <div className="max-w-4xl">
-            <p className="eyebrow">{t.eyebrow}</p>
-            <h1 className="mt-5 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-              {t.titleBefore}
-              <em className="text-copper">{t.titleEm}</em>
-              {t.titleAfter}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{t.lead}</p>
-          </div>
-        </div>
-      </section>
-
-      <NameMeaning />
+      <NameMeaning heading="h1" />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
