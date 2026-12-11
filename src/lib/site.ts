@@ -19,7 +19,7 @@ export const SERVICES = [
     code: "01",
     title: "Pilotage de la performance financière et contrôle de gestion",
     summary:
-      "Des tableaux de bord, un budget et des prévisions fiables pour suivre vos résultats et décider sur des chiffres clairs.",
+      "Accompagner la direction dans le pilotage de la rentabilité, la maîtrise des coûts et la prise de décision grâce à une information financière fiable et des analyses orientées résultats.",
     points: [
       "Tableaux de bord et indicateurs clés pour la direction",
       "Budget, prévisions et plan de trésorerie",
@@ -30,7 +30,7 @@ export const SERVICES = [
     code: "02",
     title: "Pilotage du contrôle de gestion social",
     summary:
-      "Une vision précise de votre masse salariale et de vos effectifs, pour anticiper leur évolution plutôt que la subir.",
+      "Donner aux équipes RH et à la direction une vision fiable des effectifs, de la masse salariale et des indicateurs sociaux pour mieux anticiper et maîtriser les coûts.",
     points: [
       "Suivi et prévision de la masse salariale",
       "Indicateurs sociaux : effectifs, absentéisme, rotation",
@@ -41,7 +41,7 @@ export const SERVICES = [
     code: "03",
     title: "Gestion des stocks et fiabilisation des inventaires",
     summary:
-      "Des stocks justes en quantité comme en valeur, et des inventaires sur lesquels vos comptes peuvent s'appuyer.",
+      "Améliorer la fiabilité et la visibilité des stocks afin de réduire les écarts, limiter les immobilisations et renforcer le pilotage multisite.",
     points: [
       "Organisation des inventaires physiques et tournants",
       "Analyse des écarts d'inventaire et plans de correction",
@@ -52,7 +52,7 @@ export const SERVICES = [
     code: "04",
     title: "Contrôle de gestion des projets et de l'industrialisation",
     summary:
-      "Un suivi financier de vos projets, du chiffrage initial à la mise en production, pour tenir les coûts et les délais.",
+      "Sécuriser les décisions de développement et d'investissement en intégrant les enjeux économiques dès la conception, puis en suivant les coûts jusqu'au lancement industriel.",
     points: [
       "Budget et suivi des coûts par projet",
       "Rentabilité des investissements et des nouveaux produits",
@@ -63,7 +63,7 @@ export const SERVICES = [
     code: "05",
     title: "Excellence opérationnelle et transformation industrielle",
     summary:
-      "Des gains de productivité mesurés et suivis, pour que vos chantiers d'amélioration se voient dans vos résultats.",
+      "Améliorer durablement la performance industrielle en agissant sur la productivité, la fiabilité des équipements, les flux et le pilotage de la performance.",
     points: [
       "Indicateurs de performance des ateliers et des sites",
       "Chiffrage et suivi des plans d'amélioration",
