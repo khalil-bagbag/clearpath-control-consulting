@@ -64,12 +64,21 @@ function ServicesMenu({ locale }: { locale: Locale }) {
   const services = getServices(locale);
   const [open, setOpen] = useState(false);
   const [activeCode, setActiveCode] = useState<string | null>(null);
+  const [activeGroup, setActiveGroup] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
   const active = services.find((s) => s.code === activeCode);
   const sub = active ? subEntries(active) : null;
+  // Third level: the prestations of the projet being pointed at.
+  const group =
+    active && sub?.hasProjects && activeGroup !== null ? active.groups[activeGroup] : null;
+  const pick = (code: string) => {
+    if (code !== activeCode) setActiveGroup(null);
+    setActiveCode(code);
+  };
   const close = () => {
     setOpen(false);
     setActiveCode(null);
+    setActiveGroup(null);
   };
 
   useEffect(() => {
@@ -106,14 +115,10 @@ function ServicesMenu({ locale }: { locale: Locale }) {
           id="menu-services"
           className="absolute right-5 top-full z-50 mt-2 flex items-stretch rounded-lg border border-border bg-card shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--ink)_45%,transparent)] sm:right-8"
         >
-          <div className="w-[21rem] shrink-0 p-2">
+          <div className="w-60 shrink-0 p-2 lg:w-72">
             <ol>
               {services.map((s, i) => (
-                <li
-                  key={s.code}
-                  onMouseEnter={() => setActiveCode(s.code)}
-                  onFocus={() => setActiveCode(s.code)}
-                >
+                <li key={s.code} onMouseEnter={() => pick(s.code)} onFocus={() => pick(s.code)}>
                   <ServiceLink
                     locale={locale}
                     slug={s.slug}
@@ -143,21 +148,65 @@ function ServicesMenu({ locale }: { locale: Locale }) {
           </div>
 
           {active && sub ? (
-            <div id="menu-services-sub" className="w-[21rem] shrink-0 border-l border-border p-2">
+            <div
+              id="menu-services-sub"
+              className="w-60 shrink-0 border-l border-border p-2 lg:w-72"
+            >
               <p className="px-3 pb-1 pt-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                 {sub.hasProjects ? t.header.projects : t.header.items}
               </p>
               <ul>
                 {sub.titles.map((title, i) => (
-                  <li key={title}>
+                  <li
+                    key={title}
+                    {...(sub.hasProjects
+                      ? { onMouseEnter: () => setActiveGroup(i), onFocus: () => setActiveGroup(i) }
+                      : {})}
+                  >
                     <ServiceLink
                       locale={locale}
                       slug={active.slug}
                       item={i + 1}
                       onClick={close}
+                      className={`${SUB_LINK} ${
+                        sub.hasProjects
+                          ? `grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 ${i === activeGroup ? "bg-secondary" : ""}`
+                          : ""
+                      }`}
+                    >
+                      <span>{title}</span>
+                      {sub.hasProjects ? (
+                        <ChevronRight
+                          className="mt-0.5 size-4 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </ServiceLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {active && group && activeGroup !== null ? (
+            <div
+              id="menu-services-items"
+              className="w-60 shrink-0 border-l border-border p-2 lg:w-72"
+            >
+              <p className="px-3 pb-1 pt-3 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+                {t.header.items}
+              </p>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.title}>
+                    <ServiceLink
+                      locale={locale}
+                      slug={active.slug}
+                      item={activeGroup + 1}
+                      onClick={close}
                       className={SUB_LINK}
                     >
-                      {title}
+                      {item.title}
                     </ServiceLink>
                   </li>
                 ))}
@@ -176,6 +225,7 @@ function MobileServices({ locale, onNavigate }: { locale: Locale; onNavigate: ()
   const services = getServices(locale);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  const [expandedGroup, setExpandedGroup] = useState<number | null>(null);
 
   return (
     <li className="border-b border-border">
@@ -201,7 +251,10 @@ function MobileServices({ locale, onNavigate }: { locale: Locale; onNavigate: ()
                   className="grid min-h-12 w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-2.5 text-left text-sm leading-snug"
                   aria-expanded={isOpen}
                   aria-label={t.header.showSub(s.title)}
-                  onClick={() => setExpanded(isOpen ? null : s.code)}
+                  onClick={() => {
+                    setExpanded(isOpen ? null : s.code);
+                    setExpandedGroup(null);
+                  }}
                 >
                   <span className="font-mono text-xs text-copper">{i + 1}</span>
                   <span className={isOpen ? "font-medium text-copper" : ""}>{s.title}</span>
@@ -212,19 +265,60 @@ function MobileServices({ locale, onNavigate }: { locale: Locale; onNavigate: ()
                 </button>
                 {isOpen ? (
                   <ul className="mb-3 ml-5 border-l-2 border-copper/40 pl-4">
-                    {sub.titles.map((title, j) => (
-                      <li key={title}>
-                        <ServiceLink
-                          locale={locale}
-                          slug={s.slug}
-                          item={j + 1}
-                          onClick={onNavigate}
-                          className="flex min-h-11 items-center py-2 text-sm leading-snug text-muted-foreground"
-                        >
-                          {title}
-                        </ServiceLink>
-                      </li>
-                    ))}
+                    {sub.titles.map((title, j) =>
+                      sub.hasProjects ? (
+                        <li key={title}>
+                          <button
+                            type="button"
+                            className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2 text-left text-sm leading-snug"
+                            aria-expanded={expandedGroup === j}
+                            aria-label={t.header.showSub(title)}
+                            onClick={() => setExpandedGroup(expandedGroup === j ? null : j)}
+                          >
+                            <span
+                              className={
+                                expandedGroup === j ? "font-medium" : "text-muted-foreground"
+                              }
+                            >
+                              {title}
+                            </span>
+                            <ChevronDown
+                              className={`size-4 text-muted-foreground transition-transform ${expandedGroup === j ? "rotate-180" : ""}`}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          {expandedGroup === j ? (
+                            <ul className="mb-2 ml-1 border-l border-border pl-4">
+                              {(s.groups[j]?.items ?? []).map((item) => (
+                                <li key={item.title}>
+                                  <ServiceLink
+                                    locale={locale}
+                                    slug={s.slug}
+                                    item={j + 1}
+                                    onClick={onNavigate}
+                                    className="flex min-h-11 items-center py-2 text-sm leading-snug text-muted-foreground"
+                                  >
+                                    {item.title}
+                                  </ServiceLink>
+                                </li>
+                              ))}
+                            </ul>
+                          ) : null}
+                        </li>
+                      ) : (
+                        <li key={title}>
+                          <ServiceLink
+                            locale={locale}
+                            slug={s.slug}
+                            item={j + 1}
+                            onClick={onNavigate}
+                            className="flex min-h-11 items-center py-2 text-sm leading-snug text-muted-foreground"
+                          >
+                            {title}
+                          </ServiceLink>
+                        </li>
+                      ),
+                    )}
                     <li>
                       <ServiceLink
                         locale={locale}
