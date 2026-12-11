@@ -1,3 +1,4 @@
+import { NameMeaning } from "@/components/name-meaning";
 import { CallToAction, PageIntro } from "@/components/page-intro";
 import { COPY } from "@/lib/copy";
 import { useLocale } from "@/lib/i18n";
@@ -7,6 +8,7 @@ export function AboutPage() {
   return (
     <>
       <PageIntro eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <NameMeaning />
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1fr_1.4fr] md:py-24">
         <div>
           <p className="eyebrow">{t.approachEyebrow}</p>

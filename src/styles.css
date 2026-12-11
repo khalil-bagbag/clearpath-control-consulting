@@ -72,6 +72,7 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-copper: var(--copper);
   --color-copper-foreground: var(--copper-foreground);
+  --color-copper-light: var(--copper-light);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-paper-deep: var(--paper-deep);
@@ -103,6 +104,8 @@
   --ring: oklch(0.52 0.2 263);
   --copper: oklch(0.52 0.2 263);
   --copper-foreground: oklch(0.99 0.002 260);
+  /* Accent blue for dark backgrounds (navy bands, footer). */
+  --copper-light: oklch(0.72 0.14 263);
   --ink: oklch(0.24 0.02 260);
   --ink-foreground: oklch(0.95 0.006 260);
   --paper-deep: oklch(0.93 0.008 260);

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 
 import { PageLink, ServiceLink } from "@/components/locale-link";
+import { NameMeaning } from "@/components/name-meaning";
 import { CallToAction } from "@/components/page-intro";
 import { COPY } from "@/lib/copy";
 import { useLocale } from "@/lib/i18n";
@@ -27,6 +28,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <NameMeaning />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

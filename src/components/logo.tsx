@@ -1,16 +1,34 @@
-export function LogoMark({ className }: { className?: string }) {
+import { SITE_NAME } from "@/lib/site";
+
+/** The ELVA Consulting logo: ELVA in drawn letters followed by CONSULTING, in the surrounding text colour, with the V in the accent blue (lighter on dark backgrounds). */
+export function Logo({ className, onDark }: { className?: string; onDark?: boolean }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect width="64" height="64" rx="12" className="fill-primary" />
-      <path d="M14 46h36" className="stroke-primary-foreground" strokeWidth="3" strokeLinecap="round" />
-      <path
-        d="M18 38l10-10 8 6 12-16"
-        fill="none"
-        className="stroke-copper"
-        strokeWidth="4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg
+      viewBox="0 0 284 48"
+      className={className}
+      role="img"
+      aria-label={SITE_NAME}
+      fill="none"
+      strokeWidth="5.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M27 5H7v38h20M7 24h16" className="stroke-current" />
+      <path d="M43 5v38h20" className="stroke-current" />
+      <path d="M72 5l15 38 15-38" className={onDark ? "stroke-copper-light" : "stroke-copper"} />
+      <path d="M113 43l15-38 15 38M119 29h18" className="stroke-current" />
+      <text
+        x="160"
+        y="43"
+        textLength="118"
+        lengthAdjust="spacing"
+        fontSize="19"
+        strokeWidth="0"
+        className="fill-current font-sans font-medium"
+        opacity="0.75"
+      >
+        CONSULTING
+      </text>
     </svg>
   );
 }

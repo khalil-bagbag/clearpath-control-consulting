@@ -18,7 +18,7 @@ export function serviceHead(locale: Locale, loaderData: { service: Service } | u
       meta: [{ title: COPY[locale].detail.fallbackTitle }, { name: "robots", content: "noindex" }],
     };
   }
-  return pageMeta(`${loaderData.service.title} — Elva`, loaderData.service.summary);
+  return pageMeta(`${loaderData.service.title} — ELVA Consulting`, loaderData.service.summary);
 }
 
 /** `item` is the 1-based sub-category the header menu asked to open. */

@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 import { COPY } from "@/lib/copy";
 import { LOCALES, LOCALE_NAMES, PAGE_KEYS, parsePath, useLocale, type Locale } from "@/lib/i18n";
-import { SITE_NAME, getServices, subEntries, translateSlug } from "@/lib/site";
+import { getServices, subEntries, translateSlug } from "@/lib/site";
 import { PageLink, ServiceLink } from "./locale-link";
-import { LogoMark } from "./logo";
+import { Logo } from "./logo";
 
 const LINK_CLASS = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 const ACTIVE_CLASS = "text-foreground underline decoration-copper underline-offset-8";
@@ -359,14 +359,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
-        <PageLink
-          locale={locale}
-          page="home"
-          className="flex min-w-0 items-center gap-3"
-          onClick={close}
-        >
-          <LogoMark className="size-8 shrink-0" />
-          <span className="truncate font-display text-lg tracking-tight">{SITE_NAME}</span>
+        <PageLink locale={locale} page="home" className="flex min-w-0 items-center" onClick={close}>
+          <Logo className="h-7 w-auto shrink-0 text-primary" />
         </PageLink>
 
         <div className="flex shrink-0 items-center gap-3 md:gap-5 lg:gap-8">

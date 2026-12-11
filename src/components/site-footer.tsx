@@ -1,8 +1,8 @@
 import { COPY } from "@/lib/copy";
 import { PAGE_KEYS, useLocale } from "@/lib/i18n";
-import { CONTACT_EMAIL, CONTACT_PHONES, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, CONTACT_PHONES, SITE_NAME, SLOGAN } from "@/lib/site";
 import { PageLink } from "./locale-link";
-import { LogoMark } from "./logo";
+import { Logo } from "./logo";
 
 export function SiteFooter() {
   const locale = useLocale();
@@ -11,11 +11,9 @@ export function SiteFooter() {
     <footer className="bg-ink text-ink-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <div className="flex items-center gap-3">
-            <LogoMark className="size-8" />
-            <span className="font-display text-lg">{SITE_NAME}</span>
-          </div>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
+          <Logo className="h-8 w-auto" onDark />
+          <p className="mt-4 font-display text-lg italic text-ink-foreground">{SLOGAN}</p>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-ink-foreground/70">
             {t.footer.tagline}
           </p>
         </div>
