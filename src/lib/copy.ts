@@ -60,8 +60,14 @@ const fr = {
     metaDescription:
       "Performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.",
     introEyebrow: "Qui sommes-nous",
-    introTitle:
-      "Un cabinet de conseil spécialisé en contrôle de gestion et en excellence opérationnelle.",
+    introTitle: [
+      { text: "Un cabinet de conseil spécialisé en ", accent: false },
+      { text: "contrôle de gestion", accent: true },
+      { text: " et en ", accent: false },
+      { text: "excellence opérationnelle", accent: true },
+      { text: ".", accent: false },
+    ],
+    introPanel: "Notre façon d'intervenir",
     introLead:
       "Nous accompagnons les entreprises sur l'ensemble des marchés internationaux, avec des équipes sur site ou en offshore, selon le mode d'intervention qui sert le mieux leurs objectifs.",
     introPoints: [
@@ -274,7 +280,14 @@ const en: Copy = {
     metaDescription:
       "Financial performance, HR cost control, inventory, industrial projects and operational excellence: we help leaders of small and mid-sized companies steer with clear numbers.",
     introEyebrow: "Who we are",
-    introTitle: "A consulting firm specialised in management control and operational excellence.",
+    introTitle: [
+      { text: "A consulting firm specialised in ", accent: false },
+      { text: "management control", accent: true },
+      { text: " and ", accent: false },
+      { text: "operational excellence", accent: true },
+      { text: ".", accent: false },
+    ],
+    introPanel: "How we work",
     introLead:
       "We support companies across all international markets, with teams on site or offshore, in the delivery model that best serves their objectives.",
     introPoints: [

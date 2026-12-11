@@ -18,32 +18,59 @@ export function HomePage() {
   return (
     <>
       <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-          <p className="eyebrow">{t.introEyebrow}</p>
-          <h1 className="mt-5 max-w-4xl text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
-            {t.introTitle}
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            {t.introLead}
-          </p>
-          <ul className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3 md:gap-10">
-            {t.introPoints.map((point, i) => {
-              const Icon = INTRO_ICONS[i] ?? Globe;
-              return (
-                <li key={point.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-copper">
-                    <Icon className="size-5" aria-hidden="true" />
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-16">
+          <div>
+            <p className="eyebrow inline-flex rounded-full bg-secondary px-4 py-1.5">
+              {t.introEyebrow}
+            </p>
+            <h1 className="mt-6 text-4xl leading-[1.12] sm:text-5xl lg:text-[3.25rem]">
+              {t.introTitle.map((part) =>
+                part.accent ? (
+                  <span key={part.text} className="text-copper">
+                    {part.text}
                   </span>
-                  <div className="min-w-0">
-                    <h2 className="text-lg leading-snug">{point.title}</h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      {point.text}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                ) : (
+                  part.text
+                ),
+              )}
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              {t.introLead}
+            </p>
+          </div>
+
+          <div className="relative overflow-hidden rounded-3xl bg-primary p-7 text-primary-foreground shadow-2xl shadow-primary/25 sm:p-9">
+            <div
+              aria-hidden="true"
+              className="absolute -right-20 -top-24 size-72 rounded-full bg-copper/50 blur-3xl"
+            />
+            <div className="relative">
+              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-copper-light">
+                {t.introPanel}
+              </h2>
+              <ul className="mt-6 divide-y divide-primary-foreground/15">
+                {t.introPoints.map((point, i) => {
+                  const Icon = INTRO_ICONS[i] ?? Globe;
+                  return (
+                    <li
+                      key={point.title}
+                      className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-5 first:pt-0 last:pb-0"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-foreground/10 text-copper-light">
+                        <Icon className="size-5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="text-lg leading-snug">{point.title}</h3>
+                        <p className="mt-1.5 text-sm leading-relaxed text-primary-foreground/75">
+                          {point.text}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
 
