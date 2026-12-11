@@ -143,12 +143,12 @@ const fr = {
     principlesEyebrow: "Nos engagements",
     principles: [
       {
-        title: "La clarté avant tout",
-        text: "Un bon tableau de bord tient sur une page et se lit en cinq minutes. Nous écartons tout ce qui n'aide pas à décider.",
+        title: "Des résultats concrets",
+        text: "Nous privilégions les actions qui génèrent un impact réel et mesurable sur la performance industrielle et financière de votre entreprise.",
       },
       {
-        title: "Vos données, vos outils",
-        text: "Nous partons de ce que vous avez déjà — comptabilité, tableur, logiciel de gestion — avant de proposer quoi que ce soit de nouveau.",
+        title: "Une approche adaptée à vos enjeux",
+        text: "Chaque entreprise est différente. Nous adaptons nos méthodes, nos ressources et nos modalités d'intervention à vos objectifs, en mode projet ou en externalisation.",
       },
       {
         title: "Transmettre, pas dépendre",
@@ -372,12 +372,12 @@ const en: Copy = {
     principlesEyebrow: "Our commitments",
     principles: [
       {
-        title: "Clarity first",
-        text: "A good dashboard fits on one page and reads in five minutes. We leave out everything that doesn't help you decide.",
+        title: "Tangible results",
+        text: "We prioritise actions that deliver a real, measurable impact on your company's industrial and financial performance.",
       },
       {
-        title: "Your data, your tools",
-        text: "We start from what you already have — accounting, spreadsheets, management software — before suggesting anything new.",
+        title: "An approach tailored to your challenges",
+        text: "Every company is different. We adapt our methods, resources and ways of working to your objectives, through project-based engagements or outsourcing.",
       },
       {
         title: "Hand over, not hold on",
