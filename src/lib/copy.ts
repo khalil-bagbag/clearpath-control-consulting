@@ -127,10 +127,12 @@ const fr = {
     title: "Un regard extérieur, au plus près de votre activité.",
     lead: "Le contrôle de gestion n'est pas réservé aux grands groupes. Nous l'adaptons à la taille et au rythme des PME et des ETI.",
     approachEyebrow: "Notre approche",
-    approachTitle: "Des chiffres au service de ceux qui dirigent.",
+    approachTitle: "Relier la performance du terrain à la performance financière.",
     paragraphs: [
-      "Beaucoup d'entreprises disposent d'une comptabilité irréprochable, mais manquent d'une lecture simple de leur performance : quels produits gagnent de l'argent, quels clients en coûtent, où part la trésorerie.",
-      "Notre travail consiste à rendre ces réponses visibles, régulièrement, dans un format que toute l'équipe de direction comprend.",
+      "La performance d'une entreprise ne se mesure pas uniquement à travers ses résultats financiers ou ses indicateurs industriels. Elle se construit dans leur interaction.",
+      "Chez EXIVAL, nous connectons les données opérationnelles et financières pour transformer les indicateurs en véritables leviers de décision. De la production aux coûts, des stocks à la rentabilité, chaque donnée doit apporter une lecture claire de la performance.",
+      "Notre approche associe excellence, Lean Management, innovation et contrôle de gestion pour simplifier les processus, moderniser le pilotage et révéler les opportunités d'amélioration.",
+      "Notre ambition : faire des chiffres un moteur de transformation et de performance durable.",
     ],
     principlesEyebrow: "Nos engagements",
     principles: [
@@ -348,10 +350,12 @@ const en: Copy = {
     title: "An outside view, close to your business.",
     lead: "Management control isn't reserved for large groups. We adapt it to the size and pace of small and mid-sized companies.",
     approachEyebrow: "Our approach",
-    approachTitle: "Numbers that serve the people who lead.",
+    approachTitle: "Connecting shop-floor performance with financial performance.",
     paragraphs: [
-      "Many companies have flawless accounting but lack a simple reading of their performance: which products make money, which customers cost money, where the cash goes.",
-      "Our job is to make those answers visible, regularly, in a format the whole leadership team understands.",
+      "A company's performance is not measured by its financial results or its industrial indicators alone. It is built where the two meet.",
+      "At EXIVAL, we connect operational and financial data to turn indicators into real levers for decision-making. From production to costs, from inventory to profitability, every figure should give a clear reading of performance.",
+      "Our approach combines excellence, Lean Management, innovation and management control to simplify processes, modernise steering and reveal opportunities for improvement.",
+      "Our ambition: to make numbers a driver of transformation and lasting performance.",
     ],
     principlesEyebrow: "Our commitments",
     principles: [
