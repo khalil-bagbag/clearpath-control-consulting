@@ -23,77 +23,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const LEDGER = [
-  { label: "Chiffre d'affaires", budget: "1 240", actual: "1 312", gap: "+5,8 %", good: true },
-  { label: "Marge brute", budget: "496", actual: "511", gap: "+3,0 %", good: true },
-  { label: "Charges de structure", budget: "318", actual: "334", gap: "+5,0 %", good: false },
-  { label: "Résultat d'exploitation", budget: "178", actual: "177", gap: "−0,6 %", good: false },
-];
-
-const BARS = [42, 55, 48, 63, 58, 71, 66, 78, 74, 85, 80, 92];
-
-function LedgerCard() {
-  return (
-    <div className="relative rounded-lg border border-border bg-card shadow-[0_30px_60px_-30px_color-mix(in_oklab,var(--ink)_45%,transparent)]">
-      <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
-          Tableau de bord · en k€
-        </p>
-        <p className="shrink-0 rounded-sm bg-paper-deep px-2 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
-          Exemple
-        </p>
-      </div>
-
-      <div className="px-5 pt-5">
-        <div className="flex h-28 items-end gap-1.5" aria-hidden="true">
-          {BARS.map((h, i) => (
-            <div
-              key={i}
-              className={i === BARS.length - 1 ? "flex-1 bg-copper" : "flex-1 bg-primary/80"}
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-        <div className="mt-2 flex justify-between font-mono text-[0.65rem] text-muted-foreground">
-          <span>Janv.</span>
-          <span>Déc.</span>
-        </div>
-      </div>
-
-      <table className="mt-4 w-full text-sm">
-        <thead>
-          <tr className="border-y border-border font-mono text-[0.65rem] uppercase tracking-wider text-muted-foreground">
-            <th className="px-5 py-2 text-left font-normal">Poste</th>
-            <th className="hidden px-2 py-2 text-right font-normal sm:table-cell">Budget</th>
-            <th className="px-2 py-2 text-right font-normal">Réel</th>
-            <th className="px-5 py-2 text-right font-normal">Écart</th>
-          </tr>
-        </thead>
-        <tbody className="font-mono tabular-nums">
-          {LEDGER.map((row) => (
-            <tr key={row.label} className="border-b border-border last:border-b-0">
-              <td className="px-5 py-3 font-sans">{row.label}</td>
-              <td className="hidden px-2 py-3 text-right text-muted-foreground sm:table-cell">
-                {row.budget}
-              </td>
-              <td className="px-2 py-3 text-right">{row.actual}</td>
-              <td className={`px-5 py-3 text-right ${row.good ? "text-primary" : "text-copper"}`}>
-                {row.gap}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 function Index() {
   return (
     <>
       <section className="ledger-lines border-b border-border">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-16">
-          <div>
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+          <div className="max-w-4xl">
             <p className="eyebrow">Conseil en contrôle de gestion</p>
             <h1 className="mt-5 text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
               Des chiffres clairs pour <em className="text-copper">décider</em> juste.
@@ -102,22 +37,7 @@ function Index() {
               Nous aidons les dirigeants de PME et d'ETI à comprendre où se crée leur marge, à tenir
               leur budget et à anticiper plutôt que constater.
             </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/contact"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-              >
-                Nous contacter <ArrowRight className="size-4" />
-              </Link>
-              <Link
-                to="/services"
-                className="inline-flex h-12 items-center justify-center rounded-md border border-foreground/25 bg-background px-6 font-medium transition-colors hover:bg-secondary"
-              >
-                Voir nos services
-              </Link>
-            </div>
           </div>
-          <LedgerCard />
         </div>
       </section>
 

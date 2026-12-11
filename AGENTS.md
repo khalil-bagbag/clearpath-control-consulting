@@ -39,3 +39,4 @@ use the editor.
 - AI Gateway model types live in `src/generated/ai-gateway`; regenerate with `bunx ai-gateway generate --model <slug>` after changing a model, never edit by hand.
 - Each palier in `SERVICES` (`src/lib/site.ts`) has a `slug` and `groups` of items; `/services` lists them and `/services/$slug` (`src/routes/services.$slug.tsx`) shows one, with an extra projet level only when a group has a title. Why: the catalogue has two or three levels depending on the palier.
 - Service overview photos are mapped by service code in `src/lib/service-photos.ts` and shared by the home and services pages. Why: each palier keeps the same visual identity without changing catalogue data.
+- The header's Services entry is a click-to-open list built from `SERVICES` in catalogue order (`src/components/site-header.tsx`), on desktop and in the mobile menu. Why: the owner wants every palier reachable from the header.
