@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { CallToAction } from "@/components/page-intro";
 import { SERVICES, STEPS } from "@/lib/site";
+import { servicePhoto } from "@/lib/service-photos";
 
 const TITLE = "Elva — Conseil en contrôle de gestion pour PME et ETI";
 const DESCRIPTION =
@@ -149,7 +150,9 @@ function Index() {
               }`}
             >
               <Link to="/services/$slug" params={{ slug: s.slug }} className="group block">
-                <p className="font-mono text-sm text-copper">{s.code}</p>
+                <span className="block h-52 overflow-hidden rounded-md bg-paper-deep sm:h-60">
+                  <img src={servicePhoto(s.code)?.url} alt={servicePhoto(s.code)?.alt ?? ""} width={1536} height={1024} loading="lazy" className="size-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                </span>
                 <h3 className="mt-3 text-2xl decoration-copper underline-offset-4 group-hover:underline">
                   {s.title}
                 </h3>
