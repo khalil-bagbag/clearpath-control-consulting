@@ -5,18 +5,28 @@ import { useState, type FormEvent } from "react";
 
 import { PageLink } from "@/components/locale-link";
 import { PageIntro } from "@/components/page-intro";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { COPY } from "@/lib/copy";
-import { DIAGNOSTIC_MAX, DIAGNOSTIC_MIN, diagnosticInputSchema } from "@/lib/diagnostic-schema";
+import {
+  DIAGNOSTIC_MAX,
+  DIAGNOSTIC_MIN,
+  DIAGNOSTIC_PHONE_REQUIRED,
+  diagnosticInputSchema,
+} from "@/lib/diagnostic-schema";
 import { getDiagnostic } from "@/lib/diagnostic.functions";
 import {
   diagnosticSessionOptions,
   useDiagnosticSession,
+  emptyDiagnosticSession,
   type DiagnosticSession,
 } from "@/lib/diagnostic-session";
 import { useLocale } from "@/lib/i18n";
+import { phoneCountryOptions } from "@/lib/phone";
 import { getServices } from "@/lib/site";
+
+type FieldErrors = Partial<Record<"company" | "email" | "phone" | "description", string>>;
 
 export function DiagnosticPage() {
   const locale = useLocale();
@@ -31,30 +41,52 @@ export function DiagnosticPage() {
     onSuccess: (outcome) => {
       if (outcome.ok) {
         queryClient.setQueryData<DiagnosticSession>(sessionKey, (previous) => ({
-          description: previous?.description ?? "",
+          ...(previous ?? emptyDiagnosticSession()),
           result: outcome.result,
         }));
       }
     },
   });
-  const description = session.description;
-  function setDescription(value: string) {
-    queryClient.setQueryData(sessionKey, { ...session, description: value });
+  const { company, email, phoneCountry, phone, description } = session;
+  const countries = phoneCountryOptions(locale);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  function update(patch: Partial<DiagnosticSession>) {
+    queryClient.setQueryData<DiagnosticSession>(sessionKey, (previous) => ({
+      ...(previous ?? emptyDiagnosticSession()),
+      ...patch,
+    }));
   }
-  const [inputError, setInputError] = useState<string | null>(null);
+  function setDescription(value: string) {
+    update({ description: value });
+  }
+  const inputError = errors.description ?? null;
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsed = diagnosticInputSchema.safeParse({ description, locale });
+    const parsed = diagnosticInputSchema.safeParse({
+      company,
+      email,
+      phoneCountry,
+      phone,
+      description,
+      locale,
+    });
     if (!parsed.success) {
-      setInputError(
-        description.trim().length < DIAGNOSTIC_MIN
-          ? t.tooShort(DIAGNOSTIC_MIN)
-          : t.tooLong(DIAGNOSTIC_MAX),
-      );
+      const failed = new Set(parsed.error.issues.map((issue) => issue.path[0]));
+      const next: FieldErrors = {};
+      if (failed.has("company")) next.company = t.companyError;
+      if (failed.has("email")) next.email = t.emailError;
+      if (failed.has("phone") || failed.has("phoneCountry")) next.phone = t.phoneError;
+      if (failed.has("description")) {
+        next.description =
+          description.trim().length < DIAGNOSTIC_MIN
+            ? t.tooShort(DIAGNOSTIC_MIN)
+            : t.tooLong(DIAGNOSTIC_MAX);
+      }
+      setErrors(next);
       return;
     }
-    setInputError(null);
+    setErrors({});
     mutation.mutate({ data: parsed.data });
   }
 
@@ -69,6 +101,73 @@ export function DiagnosticPage() {
       <PageIntro eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
       <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <form onSubmit={onSubmit} noValidate className="h-fit space-y-5">
+          <div className="space-y-2">
+            <Label htmlFor="company">{t.companyLabel}</Label>
+            <Input
+              id="company"
+              name="organization"
+              autoComplete="organization"
+              maxLength={120}
+              value={company}
+              onChange={(e) => update({ company: e.target.value })}
+              className="h-11 bg-card"
+              aria-invalid={Boolean(errors.company)}
+            />
+            {errors.company ? <p className="text-sm text-destructive">{errors.company}</p> : null}
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="email">{t.emailLabel}</Label>
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={255}
+              value={email}
+              onChange={(e) => update({ email: e.target.value })}
+              className="h-11 bg-card"
+              aria-invalid={Boolean(errors.email)}
+            />
+            {errors.email ? <p className="text-sm text-destructive">{errors.email}</p> : null}
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="phone">
+              {t.phoneLabel}
+              {DIAGNOSTIC_PHONE_REQUIRED ? null : (
+                <span className="font-normal text-muted-foreground"> ({t.optional})</span>
+              )}
+            </Label>
+            <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-2">
+              <select
+                aria-label={t.phoneCountryLabel}
+                name="country"
+                autoComplete="country"
+                value={phoneCountry}
+                onChange={(e) => update({ phoneCountry: e.target.value })}
+                className="h-11 w-full min-w-0 rounded-md border border-input bg-card px-2 text-base shadow-sm focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring md:text-sm"
+              >
+                {countries.map((option) => (
+                  <option key={option.country} value={option.country}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <Input
+                id="phone"
+                name="tel"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel-national"
+                maxLength={30}
+                value={phone}
+                onChange={(e) => update({ phone: e.target.value })}
+                className="h-11 bg-card"
+                aria-invalid={Boolean(errors.phone)}
+              />
+            </div>
+            {errors.phone ? <p className="text-sm text-destructive">{errors.phone}</p> : null}
+          </div>
           <div className="space-y-2">
             <Label htmlFor="description">{t.label}</Label>
             <Textarea
@@ -103,7 +202,10 @@ export function DiagnosticPage() {
                     type="button"
                     onClick={() => {
                       setDescription(example);
-                      setInputError(null);
+                      setErrors((previous) => {
+                        const { description: _cleared, ...rest } = previous;
+                        return rest;
+                      });
                     }}
                     className="w-full rounded-md border border-border bg-background px-3 py-2.5 text-left text-sm leading-snug transition-colors hover:bg-secondary"
                   >

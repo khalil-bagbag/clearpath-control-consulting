@@ -58,15 +58,52 @@ describe("parseDiagnostic", () => {
 });
 
 describe("diagnosticInputSchema", () => {
+  const who = {
+    company: "Atelier Dupont",
+    email: "contact@atelier-dupont.fr",
+    phoneCountry: "FR",
+    phone: "06 12 34 56 78",
+  };
+  const need = { description: "a".repeat(40), locale: "fr" as const };
+
   it("refuses descriptions that are too short or too long", () => {
     expect(
-      diagnosticInputSchema.safeParse({ description: "Trop court", locale: "fr" }).success,
+      diagnosticInputSchema.safeParse({ ...who, description: "Trop court", locale: "fr" }).success,
     ).toBe(false);
     expect(
-      diagnosticInputSchema.safeParse({ description: "a".repeat(2001), locale: "fr" }).success,
+      diagnosticInputSchema.safeParse({ ...who, description: "a".repeat(2001), locale: "fr" })
+        .success,
     ).toBe(false);
+    expect(diagnosticInputSchema.safeParse({ ...who, ...need, locale: "en" }).success).toBe(true);
+  });
+
+  it("requires the company name, the e-mail and the phone number", () => {
+    expect(diagnosticInputSchema.safeParse({ ...who, ...need, company: " " }).success).toBe(false);
+    expect(diagnosticInputSchema.safeParse({ ...who, ...need, email: "contact@" }).success).toBe(
+      false,
+    );
+    expect(diagnosticInputSchema.safeParse({ ...who, ...need, phone: "" }).success).toBe(false);
+  });
+
+  it("accepts phone numbers of any country and refuses one that does not fit its country", () => {
+    const numbers: [string, string][] = [
+      ["FR", "07 53 43 20 10"],
+      ["TN", "54 740 664"],
+      ["US", "212 555 0123"],
+      ["JP", "090-1234-5678"],
+      ["BR", "11 91234-5678"],
+    ];
+    for (const [phoneCountry, phone] of numbers) {
+      expect(
+        diagnosticInputSchema.safeParse({ ...who, ...need, phoneCountry, phone }).success,
+      ).toBe(true);
+    }
     expect(
-      diagnosticInputSchema.safeParse({ description: "a".repeat(40), locale: "en" }).success,
-    ).toBe(true);
+      diagnosticInputSchema.safeParse({ ...who, ...need, phoneCountry: "TN", phone: "123" })
+        .success,
+    ).toBe(false);
+    expect(diagnosticInputSchema.safeParse({ ...who, ...need, phoneCountry: "XX" }).success).toBe(
+      false,
+    );
   });
 });

@@ -1,15 +1,31 @@
 import { z } from "zod";
 
 import { LOCALES, type Locale } from "./i18n";
+import { isPhoneCountry, toInternationalPhone } from "./phone";
 import { getServices } from "./site";
 
 export const DIAGNOSTIC_MIN = 30;
 export const DIAGNOSTIC_MAX = 2000;
 
-export const diagnosticInputSchema = z.object({
-  description: z.string().trim().min(DIAGNOSTIC_MIN).max(DIAGNOSTIC_MAX),
-  locale: z.enum(LOCALES),
-});
+/** Who is asking: company, e-mail and phone number are all required (the owner's choice). */
+export const DIAGNOSTIC_PHONE_REQUIRED = true;
+
+export const diagnosticInputSchema = z
+  .object({
+    company: z.string().trim().min(2).max(120),
+    email: z.email().max(255),
+    phoneCountry: z.string().refine(isPhoneCountry),
+    phone: z.string().trim().max(30),
+    description: z.string().trim().min(DIAGNOSTIC_MIN).max(DIAGNOSTIC_MAX),
+    locale: z.enum(LOCALES),
+  })
+  .refine(
+    (d) =>
+      d.phone === ""
+        ? !DIAGNOSTIC_PHONE_REQUIRED
+        : toInternationalPhone(d.phoneCountry, d.phone) !== null,
+    { path: ["phone"] },
+  );
 
 const modelOutputSchema = z.object({
   summary: z.string(),
