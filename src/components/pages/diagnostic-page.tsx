@@ -37,6 +37,7 @@ export function DiagnosticPage() {
 
   const outcome = mutation.data;
   const errorMessage = mutation.isError ? t.failure : outcome && !outcome.ok ? outcome.error : null;
+  const primary = outcome?.ok ? outcome.result.recommendations[0] : undefined;
 
   return (
     <>
@@ -117,7 +118,17 @@ export function DiagnosticPage() {
               <p className="text-destructive">{errorMessage}</p>
             </div>
           ) : outcome?.ok ? (
-            <article className="rounded-lg border border-border bg-card">
+            <article className="overflow-hidden rounded-lg border border-border bg-card">
+              {primary ? (
+                <div className="border-b border-border bg-primary p-6 text-primary-foreground sm:p-8">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-copper-light">
+                    {t.primaryEyebrow}
+                  </p>
+                  <p className="mt-3 text-lg font-medium leading-relaxed sm:text-xl">
+                    {t.primaryStatement(primary.code, primary.title)}
+                  </p>
+                </div>
+              ) : null}
               <div className="border-b border-border p-6 sm:p-8">
                 <p className="eyebrow">{t.issue}</p>
                 <p className="mt-4 font-display text-xl leading-snug sm:text-2xl">
@@ -141,6 +152,9 @@ export function DiagnosticPage() {
               <div className="bg-paper-deep p-6 sm:p-8">
                 <p className="eyebrow">{t.firstStep}</p>
                 <p className="mt-3 leading-relaxed">{outcome.result.firstStep}</p>
+                <p className="mt-5 border-l-2 border-copper pl-4 text-sm leading-relaxed text-muted-foreground">
+                  {t.refinementNote}
+                </p>
                 <PageLink
                   locale={locale}
                   page="contact"

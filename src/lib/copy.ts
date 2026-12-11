@@ -210,6 +210,11 @@ const fr = {
     pending: "Analyse en cours…",
     pendingEyebrow: "Analyse en cours",
     pendingText: "Nous lisons votre description. Cela prend généralement quelques secondes.",
+    primaryEyebrow: "Pilier le plus adapté",
+    primaryStatement: (code: string, title: string) =>
+      `D'après votre besoin, votre cas s'inscrit en priorité dans le pilier ${code} — ${title}, qui est le plus convenable pour votre situation.`,
+    refinementNote:
+      "Cette première orientation permet de situer votre besoin : notre compréhension de votre contexte et notre proposition seront affinées ensemble lors de la prise de contact.",
     issue: "Votre enjeu",
     firstStep: "Premier pas",
     talk: "En parler avec EXIVAL",
@@ -433,6 +438,11 @@ const en: Copy = {
     pending: "Analysing…",
     pendingEyebrow: "Analysing",
     pendingText: "We are reading your description. This usually takes a few seconds.",
+    primaryEyebrow: "Most suitable pillar",
+    primaryStatement: (code: string, title: string) =>
+      `Based on your need, your case fits primarily under pillar ${code} — ${title}, which is the most suitable for your situation.`,
+    refinementNote:
+      "This initial guidance helps situate your need: our understanding of your context and our proposal will be refined together when we get in touch.",
     issue: "Your challenge",
     firstStep: "First step",
     talk: "Talk to EXIVAL about it",
