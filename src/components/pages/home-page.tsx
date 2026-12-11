@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Globe, Handshake, Network } from "lucide-react";
 
 import { PageLink, ServiceLink } from "@/components/locale-link";
 import { NameMeaning } from "@/components/name-meaning";
@@ -8,6 +8,8 @@ import { useLocale } from "@/lib/i18n";
 import { servicePhoto } from "@/lib/service-photos";
 import { getServices } from "@/lib/site";
 
+const INTRO_ICONS = [Globe, Network, Handshake];
+
 export function HomePage() {
   const locale = useLocale();
   const t = COPY[locale].home;
@@ -15,7 +17,37 @@ export function HomePage() {
 
   return (
     <>
-      <NameMeaning heading="h1" />
+      <section className="border-b border-border bg-background">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+          <p className="eyebrow">{t.introEyebrow}</p>
+          <h1 className="mt-5 max-w-4xl text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
+            {t.introTitle}
+          </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            {t.introLead}
+          </p>
+          <ul className="mt-12 grid gap-8 border-t border-border pt-10 md:grid-cols-3 md:gap-10">
+            {t.introPoints.map((point, i) => {
+              const Icon = INTRO_ICONS[i] ?? Globe;
+              return (
+                <li key={point.title} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-secondary text-copper">
+                    <Icon className="size-5" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-lg leading-snug">{point.title}</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {point.text}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <NameMeaning />
 
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">

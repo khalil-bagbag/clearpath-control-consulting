@@ -59,6 +59,25 @@ const fr = {
     metaTitle: "ELVA Consulting — Conseil en contrôle de gestion pour PME et ETI",
     metaDescription:
       "Performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.",
+    introEyebrow: "Qui sommes-nous",
+    introTitle:
+      "Un cabinet de conseil spécialisé en contrôle de gestion et en excellence opérationnelle.",
+    introLead:
+      "Nous accompagnons les entreprises sur l'ensemble des marchés internationaux, avec des équipes sur site ou en offshore, selon le mode d'intervention qui sert le mieux leurs objectifs.",
+    introPoints: [
+      {
+        title: "Portée internationale",
+        text: "Nous intervenons sur tous les marchés, auprès d'entreprises de cultures et de secteurs variés.",
+      },
+      {
+        title: "Projets offshore",
+        text: "Nous réalisons des projets à distance, avec la même exigence de qualité, de délais et de confidentialité.",
+      },
+      {
+        title: "Mode projet ou externalisation",
+        text: "Une mission cadrée, avec des livrables définis, ou la prise en charge durable de tout ou partie de la fonction.",
+      },
+    ],
     servicesEyebrow: "Nos services",
     servicesTitle: "Cinq domaines pour reprendre la main sur vos chiffres.",
     servicesLink: "Le détail de chaque service",
@@ -254,6 +273,24 @@ const en: Copy = {
     metaTitle: "ELVA Consulting — Management control consulting for SMEs and mid-caps",
     metaDescription:
       "Financial performance, HR cost control, inventory, industrial projects and operational excellence: we help leaders of small and mid-sized companies steer with clear numbers.",
+    introEyebrow: "Who we are",
+    introTitle: "A consulting firm specialised in management control and operational excellence.",
+    introLead:
+      "We support companies across all international markets, with teams on site or offshore, in the delivery model that best serves their objectives.",
+    introPoints: [
+      {
+        title: "International reach",
+        text: "We work in every market, with companies from a wide range of cultures and sectors.",
+      },
+      {
+        title: "Offshore projects",
+        text: "We deliver projects remotely, with the same standards of quality, timing and confidentiality.",
+      },
+      {
+        title: "Project mode or outsourcing",
+        text: "A scoped engagement with defined deliverables, or the lasting management of all or part of the function.",
+      },
+    ],
     servicesEyebrow: "Our services",
     servicesTitle: "Five areas to take back control of your numbers.",
     servicesLink: "Details of each service",
