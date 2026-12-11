@@ -37,3 +37,4 @@ use the editor.
 - Colors and fonts are tokens in `src/styles.css` (`copper`, `ink`, `paper-deep`, `font-display`); no hard-coded colors in components. Why: one visual system.
 - `/diagnostic` calls `getDiagnostic` (`src/lib/diagnostic.functions.ts`), which calls the AI Gateway SDK in `src/lib/diagnostic.server.ts`; `parseDiagnostic` keeps only codes present in `SERVICES`. Nothing is stored. Why: recommendations must stay within the real offer.
 - AI Gateway model types live in `src/generated/ai-gateway`; regenerate with `bunx ai-gateway generate --model <slug>` after changing a model, never edit by hand.
+- Each palier in `SERVICES` (`src/lib/site.ts`) has a `slug` and `groups` of items; `/services` lists them and `/services/$slug` (`src/routes/services.$slug.tsx`) shows one, with an extra projet level only when a group has a title. Why: the catalogue has two or three levels depending on the palier.

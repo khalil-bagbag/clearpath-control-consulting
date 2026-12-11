@@ -148,9 +148,17 @@ function Index() {
                     : "md:pl-10"
               }`}
             >
-              <p className="font-mono text-sm text-copper">{s.code}</p>
-              <h3 className="mt-3 text-2xl">{s.title}</h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{s.summary}</p>
+              <Link to="/services/$slug" params={{ slug: s.slug }} className="group block">
+                <p className="font-mono text-sm text-copper">{s.code}</p>
+                <h3 className="mt-3 text-2xl decoration-copper underline-offset-4 group-hover:underline">
+                  {s.title}
+                </h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{s.summary}</p>
+                <p className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-copper">
+                  Découvrir
+                  <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                </p>
+              </Link>
             </li>
           ))}
         </ul>

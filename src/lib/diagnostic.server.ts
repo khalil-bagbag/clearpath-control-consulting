@@ -1,14 +1,16 @@
 import { GatewayError, streamResponse } from "@lovable.dev/ai-gateway";
 
 import { parseDiagnostic, type DiagnosticResult } from "./diagnostic-schema";
-import { SERVICES, SITE_NAME } from "./site";
+import { SERVICES, SITE_NAME, serviceItems } from "./site";
 
 export type DiagnosticOutcome =
-  | { ok: true; result: DiagnosticResult }
-  | { ok: false; error: string };
+  { ok: true; result: DiagnosticResult } | { ok: false; error: string };
 
 const CATALOG = SERVICES.map(
-  (s) => `- ${s.code} — ${s.title} : ${s.summary} (${s.points.join(" ; ")})`,
+  (s) =>
+    `- ${s.code} — ${s.title} : ${s.summary} (${serviceItems(s)
+      .map((item) => item.title)
+      .join(" ; ")})`,
 ).join("\n");
 
 const INSTRUCTIONS = `Tu es consultant senior chez ${SITE_NAME}, cabinet de conseil en contrôle de gestion pour PME et ETI.
@@ -80,7 +82,10 @@ export async function recommendServices(description: string): Promise<Diagnostic
     if (error instanceof GatewayError) {
       console.error("diagnostic: gateway error", error.code, error.httpStatus, error.ids);
       if (error.httpStatus === 429) {
-        return { ok: false, error: "Le service est très sollicité. Merci de réessayer dans une minute." };
+        return {
+          ok: false,
+          error: "Le service est très sollicité. Merci de réessayer dans une minute.",
+        };
       }
       if (error.httpStatus === 402) {
         return { ok: false, error: "Le diagnostic est momentanément indisponible." };
