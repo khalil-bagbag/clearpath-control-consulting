@@ -6,7 +6,7 @@ import { SERVICES, STEPS } from "@/lib/site";
 
 const TITLE = "Elva — Conseil en contrôle de gestion pour PME et ETI";
 const DESCRIPTION =
-  "Tableaux de bord, budgets, coûts de revient et contrôle de gestion à temps partagé : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.";
+  "Performance financière, contrôle de gestion social, stocks, projets industriels et excellence opérationnelle : nous aidons les dirigeants de PME et d'ETI à piloter avec des chiffres clairs.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -125,7 +125,7 @@ function Index() {
           <div>
             <p className="eyebrow">Nos services</p>
             <h2 className="mt-4 max-w-xl text-3xl leading-tight sm:text-4xl">
-              Quatre façons de reprendre la main sur vos chiffres.
+              Cinq domaines pour reprendre la main sur vos chiffres.
             </h2>
           </div>
           <Link
@@ -140,7 +140,13 @@ function Index() {
           {SERVICES.map((s, i) => (
             <li
               key={s.code}
-              className={`border-b border-border py-8 ${i % 2 === 0 ? "md:border-r md:pr-10" : "md:pl-10"}`}
+              className={`border-b border-border py-8 ${
+                i === SERVICES.length - 1 && i % 2 === 0
+                  ? "md:col-span-2"
+                  : i % 2 === 0
+                    ? "md:border-r md:pr-10"
+                    : "md:pl-10"
+              }`}
             >
               <p className="font-mono text-sm text-copper">{s.code}</p>
               <h3 className="mt-3 text-2xl">{s.title}</h3>

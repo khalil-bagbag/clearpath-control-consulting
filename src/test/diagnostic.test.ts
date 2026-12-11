@@ -9,14 +9,14 @@ describe("parseDiagnostic", () => {
   it("keeps only services Elva offers, once each, in order", () => {
     const result = parseDiagnostic(
       output([
-        { code: "03", reason: "Marges." },
+        { code: "03", reason: "Stocks." },
         { code: "99", reason: "Inconnue." },
         { code: "03", reason: "Doublon." },
-        { code: "02", reason: "Budget." },
+        { code: "05", reason: "Usine." },
       ]),
     );
-    expect(result?.recommendations.map((r) => r.code)).toEqual(["03", "02"]);
-    expect(result?.recommendations[0]?.title).toBe("Coûts et marges");
+    expect(result?.recommendations.map((r) => r.code)).toEqual(["03", "05"]);
+    expect(result?.recommendations[0]?.title).toBe("Gestion des stocks et fiabilisation des inventaires");
   });
 
   it("rejects output with no known service or invalid JSON", () => {

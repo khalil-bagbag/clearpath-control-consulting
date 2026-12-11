@@ -17,46 +17,57 @@ export const NAV_ITEMS = [
 export const SERVICES = [
   {
     code: "01",
-    title: "Pilotage de la performance",
+    title: "Pilotage de la performance financière et contrôle de gestion",
     summary:
-      "Des tableaux de bord lisibles, centrés sur les quelques indicateurs qui orientent vraiment vos décisions.",
+      "Des tableaux de bord, un budget et des prévisions fiables pour suivre vos résultats et décider sur des chiffres clairs.",
     points: [
-      "Choix des indicateurs clés par activité",
-      "Tableaux de bord mensuels pour la direction",
-      "Analyse des écarts et plans d'action",
+      "Tableaux de bord et indicateurs clés pour la direction",
+      "Budget, prévisions et plan de trésorerie",
+      "Coûts de revient, marges et analyse des écarts",
     ],
   },
   {
     code: "02",
-    title: "Budget et prévisions",
+    title: "Pilotage du contrôle de gestion social",
     summary:
-      "Un processus budgétaire simple, partagé avec vos équipes, et des prévisions mises à jour au fil de l'année.",
+      "Une vision précise de votre masse salariale et de vos effectifs, pour anticiper leur évolution plutôt que la subir.",
     points: [
-      "Construction du budget annuel",
-      "Prévisions glissantes et scénarios",
-      "Plan de trésorerie à 12 mois",
+      "Suivi et prévision de la masse salariale",
+      "Indicateurs sociaux : effectifs, absentéisme, rotation",
+      "Budget des frais de personnel et analyse des écarts",
     ],
   },
   {
     code: "03",
-    title: "Coûts et marges",
+    title: "Gestion des stocks et fiabilisation des inventaires",
     summary:
-      "Savoir ce que rapporte chaque produit, chaque client, chaque site — pour fixer vos prix et arbitrer en connaissance de cause.",
+      "Des stocks justes en quantité comme en valeur, et des inventaires sur lesquels vos comptes peuvent s'appuyer.",
     points: [
-      "Calcul des coûts de revient",
-      "Rentabilité par produit, client et canal",
-      "Seuils de rentabilité et aide à la tarification",
+      "Organisation des inventaires physiques et tournants",
+      "Analyse des écarts d'inventaire et plans de correction",
+      "Valorisation des stocks, rotation et stocks dormants",
     ],
   },
   {
     code: "04",
-    title: "Contrôle de gestion à temps partagé",
+    title: "Contrôle de gestion des projets et de l'industrialisation",
     summary:
-      "Un contrôleur de gestion expérimenté à vos côtés quelques jours par mois, sans recrutement à temps plein.",
+      "Un suivi financier de vos projets, du chiffrage initial à la mise en production, pour tenir les coûts et les délais.",
     points: [
-      "Clôtures et reporting mensuels",
-      "Préparation des comités de direction",
-      "Formation de vos équipes aux outils",
+      "Budget et suivi des coûts par projet",
+      "Rentabilité des investissements et des nouveaux produits",
+      "Coûts de revient en phase d'industrialisation",
+    ],
+  },
+  {
+    code: "05",
+    title: "Excellence opérationnelle et transformation industrielle",
+    summary:
+      "Des gains de productivité mesurés et suivis, pour que vos chantiers d'amélioration se voient dans vos résultats.",
+    points: [
+      "Indicateurs de performance des ateliers et des sites",
+      "Chiffrage et suivi des plans d'amélioration",
+      "Accompagnement des projets de transformation industrielle",
     ],
   },
 ] as const;

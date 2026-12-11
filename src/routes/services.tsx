@@ -6,7 +6,7 @@ import { SERVICES } from "@/lib/site";
 
 const TITLE = "Services de contrôle de gestion — Elva";
 const DESCRIPTION =
-  "Pilotage de la performance, budget et prévisions, coûts et marges, contrôle de gestion à temps partagé : le détail de nos interventions.";
+  "Performance financière, contrôle de gestion social, stocks et inventaires, projets et industrialisation, excellence opérationnelle : le détail de nos interventions.";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -28,7 +28,7 @@ function ServicesPage() {
       <PageIntro
         eyebrow="Services"
         title="Ce que nous faisons, concrètement."
-        lead="Chaque mission part de vos données et de vos questions. Voici les quatre domaines dans lesquels nous intervenons le plus souvent."
+        lead="Chaque mission part de vos données et de vos questions. Voici les cinq domaines dans lesquels nous intervenons le plus souvent."
       />
       <section className="mx-auto max-w-6xl px-5 sm:px-8">
         {SERVICES.map((s) => (
