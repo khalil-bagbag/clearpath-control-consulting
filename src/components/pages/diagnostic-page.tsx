@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { PageLink } from "@/components/locale-link";
@@ -11,10 +11,12 @@ import { COPY } from "@/lib/copy";
 import { DIAGNOSTIC_MAX, DIAGNOSTIC_MIN, diagnosticInputSchema } from "@/lib/diagnostic-schema";
 import { getDiagnostic } from "@/lib/diagnostic.functions";
 import { useLocale } from "@/lib/i18n";
+import { getServices } from "@/lib/site";
 
 export function DiagnosticPage() {
   const locale = useLocale();
   const t = COPY[locale].diagnostic;
+  const services = getServices(locale);
   const run = useServerFn(getDiagnostic);
   const mutation = useMutation({ mutationFn: run });
   const [description, setDescription] = useState("");
@@ -99,7 +101,9 @@ export function DiagnosticPage() {
                 <Loader2 className="size-4 animate-spin" /> {t.pending}
               </>
             ) : (
-              t.submit
+              <>
+                {t.submit} <ArrowRight className="size-4" />
+              </>
             )}
           </button>
         </form>
@@ -117,42 +121,54 @@ export function DiagnosticPage() {
             >
               <p className="text-destructive">{errorMessage}</p>
             </div>
-          ) : outcome?.ok ? (
+          ) : outcome?.ok && primary ? (
             <article className="overflow-hidden rounded-lg border border-border bg-card">
-              {primary ? (
-                <div className="border-b border-border bg-primary p-6 text-primary-foreground sm:p-8">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-copper-light">
-                    {t.primaryEyebrow}
-                  </p>
-                  <p className="mt-3 text-lg font-medium leading-relaxed sm:text-xl">
-                    {t.primaryStatement(primary.code, primary.title)}
-                  </p>
-                </div>
-              ) : null}
-              <div className="border-b border-border p-6 sm:p-8">
-                <p className="eyebrow">{t.issue}</p>
-                <p className="mt-4 font-display text-xl leading-snug sm:text-2xl">
-                  {outcome.result.summary}
+              <div className="border-b border-border bg-primary p-6 text-primary-foreground sm:p-8">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-copper-light">
+                  {t.primaryEyebrow}
+                </p>
+                <p className="mt-3 text-lg font-medium leading-relaxed sm:text-xl">
+                  {t.primaryStatement(primary.code, primary.title)}
                 </p>
               </div>
-              <ol>
-                {outcome.result.recommendations.map((rec) => (
-                  <li
-                    key={rec.code}
-                    className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border p-6 sm:p-8"
-                  >
-                    <span className="pt-1 font-mono text-sm text-copper">{rec.code}</span>
-                    <div>
-                      <h2 className="text-xl">{rec.title}</h2>
-                      <p className="mt-2 leading-relaxed text-muted-foreground">{rec.reason}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="bg-paper-deep p-6 sm:p-8">
-                <p className="eyebrow">{t.firstStep}</p>
-                <p className="mt-3 leading-relaxed">{outcome.result.firstStep}</p>
-                <p className="mt-5 border-l-2 border-copper pl-4 text-sm leading-relaxed text-muted-foreground">
+              <div className="border-b border-border p-6 sm:p-8">
+                <p className="eyebrow">{t.pillarsLabel}</p>
+                <ol className="mt-4 space-y-2">
+                  {services.map((service) => {
+                    const isPrimary = service.code === primary.code;
+                    return (
+                      <li
+                        key={service.code}
+                        aria-current={isPrimary ? "true" : undefined}
+                        className={`flex items-center gap-3 rounded-lg border px-3.5 py-2.5 text-sm transition-colors ${
+                          isPrimary
+                            ? "border-copper bg-copper/8 font-medium text-foreground"
+                            : "border-border bg-background text-muted-foreground"
+                        }`}
+                      >
+                        <span
+                          className={`flex size-7 shrink-0 items-center justify-center rounded font-mono text-xs font-semibold ${
+                            isPrimary
+                              ? "bg-copper text-copper-foreground"
+                              : "bg-secondary text-muted-foreground"
+                          }`}
+                        >
+                          {service.code}
+                        </span>
+                        <span className="min-w-0 flex-1 leading-snug">{service.title}</span>
+                        {isPrimary ? (
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-copper px-2.5 py-0.5 text-xs font-medium text-copper-foreground">
+                            <Check className="size-3.5" aria-hidden="true" />
+                            {t.matchedBadge}
+                          </span>
+                        ) : null}
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
+              <div className="p-6 sm:p-8">
+                <p className="border-l-2 border-copper pl-4 text-base leading-relaxed text-foreground">
                   {t.refinementNote}
                 </p>
                 <PageLink
@@ -163,7 +179,7 @@ export function DiagnosticPage() {
                   {t.talk} <ArrowRight className="size-4" />
                 </PageLink>
               </div>
-              <p className="px-6 py-4 font-mono text-xs text-muted-foreground sm:px-8">
+              <p className="border-t border-border bg-paper-deep px-6 py-4 font-mono text-xs text-muted-foreground sm:px-8">
                 {t.aiNote}
               </p>
             </article>
