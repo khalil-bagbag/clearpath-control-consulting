@@ -122,10 +122,16 @@ const fr = {
   about: {
     metaTitle: "À propos — EXIVAL Consulting",
     metaDescription:
-      "Un cabinet de conseil en contrôle de gestion qui travaille aux côtés des dirigeants : notre approche et nos engagements.",
+      "EXIVAL, cabinet de conseil dédié au pilotage de la performance et à la transformation des organisations, en mode projet ou en externalisation à l'international.",
     eyebrow: "À propos",
-    title: "Un regard extérieur, au plus près de votre activité.",
-    lead: "Le contrôle de gestion n'est pas réservé aux grands groupes. Nous l'adaptons à la taille et au rythme des PME et des ETI.",
+    title: "La performance industrielle et financière, pensée autrement.",
+    lead: "EXIVAL est un cabinet de conseil dédié au pilotage de la performance et à la transformation des organisations.",
+    introduction: [
+      "Nous sommes convaincus que les meilleures décisions naissent d'une compréhension commune des enjeux opérationnels et financiers.",
+      "Notre mission : accompagner les entreprises dans la structuration de leur performance, en associant expertise métier, innovation et culture Lean.",
+      "Grâce à une organisation flexible et une présence à l'international, nous accompagnons nos clients partout dans le monde, en mode projet ou en externalisation, avec des équipes offshore adaptées à leurs besoins.",
+      "Nous plaçons la donnée, l'humain et la création de valeur au cœur de chaque transformation.",
+    ],
     approachEyebrow: "Notre approche",
     approachTitle: "Relier la performance du terrain à la performance financière.",
     paragraphs: [
@@ -345,10 +351,16 @@ const en: Copy = {
   about: {
     metaTitle: "About — EXIVAL Consulting",
     metaDescription:
-      "A management control consulting firm that works alongside business leaders: our approach and our commitments.",
+      "EXIVAL is a consulting firm dedicated to performance management and organisational transformation, delivering projects and outsourced services worldwide.",
     eyebrow: "About",
-    title: "An outside view, close to your business.",
-    lead: "Management control isn't reserved for large groups. We adapt it to the size and pace of small and mid-sized companies.",
+    title: "Industrial and financial performance, reimagined.",
+    lead: "EXIVAL is a consulting firm dedicated to performance management and organisational transformation.",
+    introduction: [
+      "We believe that the best decisions emerge from a shared understanding of operational and financial challenges.",
+      "Our mission: to help companies structure their performance management by combining industry expertise, innovation and a Lean culture.",
+      "With a flexible organisation and an international presence, we support our clients worldwide, through project-based engagements or outsourcing, with offshore teams tailored to their needs.",
+      "We place data, people and value creation at the heart of every transformation.",
+    ],
     approachEyebrow: "Our approach",
     approachTitle: "Connecting shop-floor performance with financial performance.",
     paragraphs: [
