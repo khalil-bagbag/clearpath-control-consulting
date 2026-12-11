@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -10,6 +10,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { COPY } from "@/lib/copy";
 import { DIAGNOSTIC_MAX, DIAGNOSTIC_MIN, diagnosticInputSchema } from "@/lib/diagnostic-schema";
 import { getDiagnostic } from "@/lib/diagnostic.functions";
+import {
+  diagnosticSessionOptions,
+  useDiagnosticSession,
+  type DiagnosticSession,
+} from "@/lib/diagnostic-session";
 import { useLocale } from "@/lib/i18n";
 import { getServices } from "@/lib/site";
 
@@ -17,9 +22,25 @@ export function DiagnosticPage() {
   const locale = useLocale();
   const t = COPY[locale].diagnostic;
   const services = getServices(locale);
+  const queryClient = useQueryClient();
+  const session = useDiagnosticSession(locale);
+  const sessionKey = diagnosticSessionOptions(locale).queryKey;
   const run = useServerFn(getDiagnostic);
-  const mutation = useMutation({ mutationFn: run });
-  const [description, setDescription] = useState("");
+  const mutation = useMutation({
+    mutationFn: run,
+    onSuccess: (outcome) => {
+      if (outcome.ok) {
+        queryClient.setQueryData<DiagnosticSession>(sessionKey, (previous) => ({
+          description: previous?.description ?? "",
+          result: outcome.result,
+        }));
+      }
+    },
+  });
+  const description = session.description;
+  function setDescription(value: string) {
+    queryClient.setQueryData(sessionKey, { ...session, description: value });
+  }
   const [inputError, setInputError] = useState<string | null>(null);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -37,7 +58,8 @@ export function DiagnosticPage() {
     mutation.mutate({ data: parsed.data });
   }
 
-  const outcome = mutation.data;
+  const outcome =
+    mutation.data ?? (session.result ? { ok: true as const, result: session.result } : undefined);
   const errorMessage = mutation.isError ? t.failure : outcome && !outcome.ok ? outcome.error : null;
   const primary = outcome?.ok ? outcome.result.recommendations[0] : undefined;
 

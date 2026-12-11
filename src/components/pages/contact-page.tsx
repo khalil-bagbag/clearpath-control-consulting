@@ -1,12 +1,17 @@
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowLeft, Mail, Phone } from "lucide-react";
 
+import { PageLink } from "@/components/locale-link";
 import { PageIntro } from "@/components/page-intro";
+import { Button } from "@/components/ui/button";
 import { COPY } from "@/lib/copy";
+import { useDiagnosticSession } from "@/lib/diagnostic-session";
 import { useLocale } from "@/lib/i18n";
 import { CONTACT_EMAIL, CONTACT_PHONES } from "@/lib/site";
 
 export function ContactPage() {
-  const copy = COPY[useLocale()];
+  const locale = useLocale();
+  const copy = COPY[locale];
+  const session = useDiagnosticSession(locale);
   const t = copy.contact;
   const details = [
     {
@@ -19,14 +24,27 @@ export function ContactPage() {
       label: t.phone,
       items: CONTACT_PHONES.map((p) => ({ label: p.label, href: p.href as string | null })),
     },
-    { icon: MapPin, label: t.addressLabel, items: [{ label: copy.address, href: null }] },
   ];
 
   return (
     <>
       <PageIntro eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-        <dl className="grid gap-10 md:grid-cols-3 md:gap-8">
+        {session.result ? (
+          <div className="mb-10">
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-auto min-h-11 whitespace-normal text-left"
+            >
+              <PageLink locale={locale} page="diagnostic">
+                <ArrowLeft aria-hidden="true" /> {t.returnToDiagnostic}
+              </PageLink>
+            </Button>
+          </div>
+        ) : null}
+        <dl className="grid gap-10 md:grid-cols-2 md:gap-8">
           {details.map(({ icon: Icon, label, items }) => (
             <div key={label} className="border-t-2 border-primary pt-6">
               <Icon className="size-6 text-copper" aria-hidden="true" />
